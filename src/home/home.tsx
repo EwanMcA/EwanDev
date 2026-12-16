@@ -3,8 +3,8 @@ import { useEffect, FC } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import ProfilePic from '../profileInk';
 import styles from './home.module.scss';
+import profileInk from './profileInk.svg';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -59,7 +59,13 @@ const Home: FC = () => {
   return (
     <section className={styles.homepage} id="home">
       <div className={styles.images}>
-        <ProfilePic className={[styles.profile, 'fade-element'].join(' ')} />
+        <img
+          src={profileInk}
+          alt="Ewan McAndrew Profile Illustration"
+          width={370}
+          height={491}
+          className={[styles.profile, 'fade-element'].join(' ')}
+        />
       </div>
       <nav className={styles.menu}>
         <ul>

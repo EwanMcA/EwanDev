@@ -12,6 +12,9 @@
   }
 
   .profile {
+    // Show at natural size, cropped at the bottom, as the inline SVG did
+    object-fit: none;
+    object-position: top;
     height: 35vh;
 
     @include responsive.md {

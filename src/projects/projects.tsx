@@ -4,7 +4,7 @@ import fluid from './fluid.jpg';
 import placeholder from './placeholder.jpeg';
 import styles from './projects.module.scss';
 import routiner from './routiner.jpg';
-import this_site from './this_site.png';
+import this_site from './this_site.webp';
 
 type ProjectProps = {
   images: string[];
