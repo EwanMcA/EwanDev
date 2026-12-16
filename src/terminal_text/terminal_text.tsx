@@ -18,7 +18,7 @@ type TerminalTextState = {
 
 const reducer = (
   state: TerminalTextState,
-  action: { type: string; onFinish?: () => void }
+  action: { type: string; onFinish?: () => void },
 ): TerminalTextState => {
   switch (action.type) {
     case 'end':

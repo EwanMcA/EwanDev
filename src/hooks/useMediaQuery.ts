@@ -10,7 +10,10 @@ const useMediaQuery = (query: string): boolean => {
     [query],
   );
 
-  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches);
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+  );
 };
 
 export default useMediaQuery;

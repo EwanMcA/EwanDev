@@ -3,8 +3,8 @@ import { useEffect, FC } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import styles from './home.module.scss';
 import ProfilePic from '../profileInk';
+import styles from './home.module.scss';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,13 +47,13 @@ const Home: FC = () => {
     return () => ctx.revert();
   }, []);
 
-  // TODO: add back 
+  // TODO: add back
   //<img
-    //src={inkGif}
-    //alt=""
-    //height={200}
-    //width={100}
-    //className={['fade-element', styles.drip].join(' ')}
+  //src={inkGif}
+  //alt=""
+  //height={200}
+  //width={100}
+  //className={['fade-element', styles.drip].join(' ')}
   ///>
 
   return (

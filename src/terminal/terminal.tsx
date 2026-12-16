@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useRef, useState } from 'react';
 
-import styles from './terminal.module.scss';
 import TerminalText from '../terminal_text';
+import styles from './terminal.module.scss';
 
 type ResponseProps = {
   children: ReactNode;
@@ -79,7 +79,11 @@ const Terminal = () => {
   ];
 
   return (
-    <div className={styles.terminal} aria-live="polite" aria-label="Terminal Portfolio">
+    <div
+      className={styles.terminal}
+      aria-live="polite"
+      aria-label="Terminal Portfolio"
+    >
       {COMMANDS.map((cmd, ix) => {
         if (step >= ix) {
           const commandComponent = (
