@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useReducer, useState } from 'react';
+import { FC, useEffect, useReducer, useState } from 'react';
 
 import styles from './terminal_text.module.scss';
 

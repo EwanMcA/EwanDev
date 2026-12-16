@@ -1,6 +1,4 @@
-import React from 'react';
-
-import { useMediaQuery } from 'react-responsive';
+import useMediaQuery from '../hooks/useMediaQuery';
 
 import battlesheet from './battlesheet.png';
 import fluid from './fluid.jpg';
@@ -24,7 +22,7 @@ const Project = ({
   link = '',
   linkText = '',
 }: ProjectProps) => {
-  const mobile = useMediaQuery({ query: '(max-width: 1280px)' });
+  const mobile = useMediaQuery('(max-width: 1280px)');
 
   return (
     <div className={styles.project}>
