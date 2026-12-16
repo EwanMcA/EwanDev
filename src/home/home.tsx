@@ -47,13 +47,13 @@ const Home: FC = () => {
     return () => ctx.revert();
   }, []);
 
-  // TODO: add back 
+  // TODO: add back
   //<img
-    //src={inkGif}
-    //alt=""
-    //height={200}
-    //width={100}
-    //className={['fade-element', styles.drip].join(' ')}
+  //src={inkGif}
+  //alt=""
+  //height={200}
+  //width={100}
+  //className={['fade-element', styles.drip].join(' ')}
   ///>
 
   return (

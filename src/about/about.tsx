@@ -6,7 +6,9 @@ const About: React.FC = () => {
     <section className={styles.about} id="about">
       <div className={styles.monitor_container}>
         <div className={styles.screen_outer}>
-          <section className={[styles['terminal-container'], styles.screen].join(' ')}>
+          <section
+            className={[styles['terminal-container'], styles.screen].join(' ')}
+          >
             <Terminal />
           </section>
         </div>
