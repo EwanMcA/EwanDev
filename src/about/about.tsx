@@ -1,5 +1,3 @@
-import React from 'react';
-
 import styles from './about.module.scss';
 import Terminal from '../terminal';
 

@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 
 import styles from './terminal.module.scss';
 import TerminalText from '../terminal_text';
 
 type ResponseProps = {
-  children: JSX.Element | JSX.Element[];
+  children: ReactNode;
 };
 
 const Response = ({ children }: ResponseProps) => {
@@ -98,7 +98,7 @@ const Terminal = () => {
             </div>
           );
         }
-        return <></>;
+        return null;
       })}
     </div>
   );
