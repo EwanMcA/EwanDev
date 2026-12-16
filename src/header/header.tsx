@@ -1,6 +1,6 @@
 import React from 'react';
 
-import styles from './header.scss';
+import styles from './header.module.scss';
 import profileInk from './profileInk.png';
 
 const Header = () => (

@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 
-import styles from './contact.scss';
+import styles from './contact.module.scss';
 
 const Contact: FC = () => (
   <section className={styles.contact} id="contact">

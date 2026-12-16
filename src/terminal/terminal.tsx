@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-import styles from './terminal.scss';
+import styles from './terminal.module.scss';
 import TerminalText from '../terminal_text';
 
 type ResponseProps = {
