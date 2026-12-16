@@ -1,0 +1,5 @@
+dist
+node_modules
+yarn.lock
+# 1 MB inline SVG; formatting it would explode the line count
+src/profileInk.tsx

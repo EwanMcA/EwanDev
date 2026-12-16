@@ -1,5 +1,4 @@
 import useMediaQuery from '../hooks/useMediaQuery';
-
 import battlesheet from './battlesheet.png';
 import fluid from './fluid.jpg';
 import placeholder from './placeholder.jpeg';

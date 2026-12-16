@@ -1,5 +1,5 @@
-import styles from './about.module.scss';
 import Terminal from '../terminal';
+import styles from './about.module.scss';
 
 const About: React.FC = () => {
   return (
