@@ -3,7 +3,7 @@ import React, { useEffect, FC } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import styles from './home.scss';
+import styles from './home.module.scss';
 import ProfilePic from '../profileInk';
 
 gsap.registerPlugin(ScrollTrigger);

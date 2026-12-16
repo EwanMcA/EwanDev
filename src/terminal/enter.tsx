@@ -1,6 +1,6 @@
 import React from 'react';
 
-import styles from './terminal.scss';
+import styles from './terminal.module.scss';
 
 const Enter = (): JSX.Element => (
   <svg
