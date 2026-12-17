@@ -13,6 +13,7 @@
 
   .profile {
     height: 35vh;
+    width: auto;
 
     @include responsive.md {
       height: 50vh;
