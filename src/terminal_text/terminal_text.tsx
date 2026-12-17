@@ -1,6 +1,9 @@
-import { FC, useEffect, useReducer, useState } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 
 import styles from './terminal_text.module.scss';
+
+const TYPE_INTERVAL_MS = 100;
+const BLINK_INTERVAL_MS = 400;
 
 type TerminalTextProps = {
   text: string;
@@ -10,33 +13,7 @@ type TerminalTextProps = {
   hang?: boolean;
 };
 
-type TerminalTextState = {
-  textIdx: number;
-  started: boolean;
-  end: number;
-};
-
-const reducer = (
-  state: TerminalTextState,
-  action: { type: string; onFinish?: () => void },
-): TerminalTextState => {
-  switch (action.type) {
-    case 'end':
-      return { ...state, textIdx: state.end };
-    case 'tick':
-      if (state.textIdx < state.end) {
-        return state.started ? { ...state, textIdx: state.textIdx + 1 } : state;
-      }
-      if (action.onFinish) {
-        action.onFinish();
-      }
-      return state;
-    case 'start':
-      return { ...state, started: true };
-    default:
-      return state;
-  }
-};
+type Phase = 'waiting' | 'typing' | 'done';
 
 const TerminalText: FC<TerminalTextProps> = ({
   text,
@@ -45,52 +22,61 @@ const TerminalText: FC<TerminalTextProps> = ({
   delay = 2000,
   hang = false,
 }) => {
-  const [underscoreHidden, setUnderscoreHidden] = useState(false);
-  const [state, dispatch] = useReducer(reducer, {
-    textIdx: 0,
-    started: false,
-    end: text.length,
-  });
+  // Whether to animate is decided once, on mount.
+  const [animated] = useState(animate);
+  const [phase, setPhase] = useState<Phase>(animate ? 'waiting' : 'done');
+  const [textIdx, setTextIdx] = useState(animate ? 0 : text.length);
+  const [cursorOn, setCursorOn] = useState(true);
 
+  // Keep the latest callback without restarting the timers when it changes.
+  const onCompleteRef = useRef(onAnimationComplete);
   useEffect(() => {
-    const underscoreInterval = setInterval(() => {
-      setUnderscoreHidden((uh) => !uh);
-    }, 400);
+    onCompleteRef.current = onAnimationComplete;
+  }, [onAnimationComplete]);
 
-    const textInterval = setInterval(() => {
-      dispatch({
-        type: 'tick',
-        onFinish: () => {
-          if (!hang) {
-            setUnderscoreHidden(true);
-            clearInterval(underscoreInterval);
-          }
-          clearInterval(textInterval);
-          setTimeout(() => onAnimationComplete(), 100);
-        },
-      });
-    }, 100);
+  // Wait before starting to type.
+  useEffect(() => {
+    if (phase !== 'waiting') return;
+    const timeout = setTimeout(() => setPhase('typing'), delay);
+    return () => clearTimeout(timeout);
+  }, [phase, delay]);
 
-    if (!animate) {
-      clearInterval(underscoreInterval);
-      clearInterval(textInterval);
-      dispatch({ type: 'end' });
-    } else if (!state.started) {
-      setTimeout(() => dispatch({ type: 'start' }), delay);
-    }
+  // Type one character per tick, then finish one tick after the last.
+  useEffect(() => {
+    if (phase !== 'typing') return;
+    const timeout = setTimeout(() => {
+      if (textIdx < text.length) {
+        setTextIdx(textIdx + 1);
+      } else {
+        setPhase('done');
+      }
+    }, TYPE_INTERVAL_MS);
+    return () => clearTimeout(timeout);
+  }, [phase, textIdx, text.length]);
 
-    return () => {
-      clearInterval(underscoreInterval);
-      clearInterval(textInterval);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // Tell the parent shortly after an animated line finishes.
+  useEffect(() => {
+    if (phase !== 'done' || !animated) return;
+    const timeout = setTimeout(() => onCompleteRef.current(), TYPE_INTERVAL_MS);
+    return () => clearTimeout(timeout);
+  }, [phase, animated]);
+
+  // Blink the cursor until the line is done (or forever, with hang).
+  const blinking = hang || phase !== 'done';
+  useEffect(() => {
+    if (!blinking) return;
+    const interval = setInterval(
+      () => setCursorOn((on) => !on),
+      BLINK_INTERVAL_MS,
+    );
+    return () => clearInterval(interval);
+  }, [blinking]);
 
   return (
     <div className={styles.terminal_text}>
       <span className={styles.prefix}>&gt;&gt; </span>
-      <span>{text.substring(0, state.textIdx)}</span>
-      <span style={{ visibility: underscoreHidden ? 'hidden' : 'visible' }}>
+      <span>{text.substring(0, textIdx)}</span>
+      <span style={{ visibility: blinking && cursorOn ? 'visible' : 'hidden' }}>
         _
       </span>
     </div>

@@ -34,9 +34,9 @@ const Project = ({
       {mobile ? (
         <img className={styles['project-image']} src={images[0]} alt={title} />
       ) : (
-        images.map((image, idx) => (
+        images.map((image) => (
           <img
-            key={idx}
+            key={image}
             className={styles['project-image']}
             src={image}
             alt={title}
