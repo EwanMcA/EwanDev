@@ -1,6 +1,6 @@
-import React, { FC, useEffect, useReducer, useState } from 'react';
+import { FC, useEffect, useReducer, useState } from 'react';
 
-import styles from './terminal_text.scss';
+import styles from './terminal_text.module.scss';
 
 type TerminalTextProps = {
   text: string;
@@ -18,7 +18,7 @@ type TerminalTextState = {
 
 const reducer = (
   state: TerminalTextState,
-  action: { type: string; onFinish?: () => void }
+  action: { type: string; onFinish?: () => void },
 ): TerminalTextState => {
   switch (action.type) {
     case 'end':

@@ -1,7 +1,5 @@
-import React from 'react';
-
-import styles from './header.scss';
-import profileInk from './profileInk.png';
+import styles from './header.module.scss';
+import profileInk from './profileInk.webp';
 
 const Header = () => (
   <header className={styles.header}>

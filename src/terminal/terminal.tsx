@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 
-import styles from './terminal.scss';
 import TerminalText from '../terminal_text';
+import styles from './terminal.module.scss';
 
 type ResponseProps = {
-  children: JSX.Element | JSX.Element[];
+  children: ReactNode;
 };
 
 const Response = ({ children }: ResponseProps) => {
@@ -79,7 +79,11 @@ const Terminal = () => {
   ];
 
   return (
-    <div className={styles.terminal} aria-live="polite" aria-label="Terminal Portfolio">
+    <div
+      className={styles.terminal}
+      aria-live="polite"
+      aria-label="Terminal Portfolio"
+    >
       {COMMANDS.map((cmd, ix) => {
         if (step >= ix) {
           const commandComponent = (
@@ -98,7 +102,7 @@ const Terminal = () => {
             </div>
           );
         }
-        return <></>;
+        return null;
       })}
     </div>
   );

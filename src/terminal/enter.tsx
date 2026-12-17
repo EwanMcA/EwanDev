@@ -1,8 +1,6 @@
-import React from 'react';
+import styles from './terminal.module.scss';
 
-import styles from './terminal.scss';
-
-const Enter = (): JSX.Element => (
+const Enter = () => (
   <svg
     className={styles['enter-svg']}
     width="680"

@@ -11,15 +11,26 @@
     flex-direction: row;
   }
 
-  .profile  {
+  .profile {
     height: 35vh;
+    width: auto;
 
     @include responsive.md {
       height: 50vh;
     }
 
-    -webkit-mask-image: linear-gradient(to bottom, transparent 33.33%, black 66.66%, black 100%);
-    mask-image: linear-gradient(to bottom, transparent 33.33%, black 66.66%, black 100%);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 33.33%,
+      black 66.66%,
+      black 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 33.33%,
+      black 66.66%,
+      black 100%
+    );
     -webkit-mask-size: 100% 300%;
     mask-size: 100% 300%;
     -webkit-mask-position: 0% 100%;

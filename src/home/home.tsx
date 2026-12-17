@@ -1,10 +1,10 @@
-import React, { useEffect, FC } from 'react';
+import { useEffect, FC } from 'react';
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import styles from './home.scss';
-import ProfilePic from '../profileInk';
+import styles from './home.module.scss';
+import profileInk from './profileInk.svg';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,19 +47,25 @@ const Home: FC = () => {
     return () => ctx.revert();
   }, []);
 
-  // TODO: add back 
+  // TODO: add back
   //<img
-    //src={inkGif}
-    //alt=""
-    //height={200}
-    //width={100}
-    //className={['fade-element', styles.drip].join(' ')}
+  //src={inkGif}
+  //alt=""
+  //height={200}
+  //width={100}
+  //className={['fade-element', styles.drip].join(' ')}
   ///>
 
   return (
     <section className={styles.homepage} id="home">
       <div className={styles.images}>
-        <ProfilePic className={[styles.profile, 'fade-element'].join(' ')} />
+        <img
+          src={profileInk}
+          alt="Ewan McAndrew Profile Illustration"
+          width={370}
+          height={491}
+          className={[styles.profile, 'fade-element'].join(' ')}
+        />
       </div>
       <nav className={styles.menu}>
         <ul>
