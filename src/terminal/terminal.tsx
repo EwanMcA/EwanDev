@@ -54,8 +54,12 @@ const Terminal = () => {
             <a href="https://www.csgi.com/">CSG International</a>
           </span>
           <span className={styles.response}>
-            2019-cont. Software Developer -{' '}
+            2019-2026 Software Developer / Senior Software Developer / Principal Software Developer -{' '}
             <a href="https://www.mintel.com">Mintel</a>
+          </span>
+          <span className={styles.response}>
+            2026 Senior Software Engineer -{' '}
+            <a href="https://www.mintel.com">Vanta</a>
           </span>
         </Response>
       ),
