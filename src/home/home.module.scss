@@ -23,8 +23,12 @@
       black 60%,
       transparent 100%
     );
-    -webkit-mask-image: $edge-mask;
-    mask-image: $edge-mask;
+    // Short fade at the top only: the hat sits right against that edge.
+    $top-mask: linear-gradient(to bottom, transparent, black 7%);
+    -webkit-mask-image: $edge-mask, $top-mask;
+    -webkit-mask-composite: source-in;
+    mask-image: $edge-mask, $top-mask;
+    mask-composite: intersect;
   }
 
   .profile {
