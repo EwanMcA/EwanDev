@@ -2,7 +2,8 @@
 
 ## Pull requests and issues
 
-- When a PR or issue description needs images, use `gh` v2.99.0 or later with `--attach` (e.g. `gh pr edit 10 --attach ./before.png`). If the installed `gh` is older, upgrade it or ask before falling back to commits.
+- For visual changes, include a before / after screenshot in the PR description.
+- When a PR or issue description needs images, use `gh` v2.99.0 or later with `--attach` (e.g. `gh pr edit 10 --attach ./before.png`). If the installed `gh` is older, upgrade it or ask.
 
 ## Dependencies
 
