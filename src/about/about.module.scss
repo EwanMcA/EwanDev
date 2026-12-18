@@ -79,8 +79,37 @@
 }
 
 .screen {
-  border-color: #191410;
-  box-shadow: inset 0 0 20px rgba(25, 20, 16, 0.5);
+  background: radial-gradient(ellipse at center, #121815 0%, #0a0d0b 100%);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 2px #050605,
+    inset 0 0 40px rgba(0, 0, 0, 0.9);
   margin: auto;
   height: 100%;
+  overflow: hidden;
+  position: relative;
+
+  // Faint scanlines plus a soft diagonal glare, drawn over the text
+  // so the panel reads as glass rather than a flat fill.
+  &::after {
+    background:
+      linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(255, 255, 255, 0.015) 35%,
+        transparent 36%
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.18) 0,
+        rgba(0, 0, 0, 0.18) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    border-radius: inherit;
+    content: '';
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+  }
 }

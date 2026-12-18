@@ -74,11 +74,15 @@ const TerminalText: FC<TerminalTextProps> = ({
 
   return (
     <div className={styles.terminal_text}>
-      <span className={styles.prefix}>&gt;&gt; </span>
+      <span className={styles.user}>ewan@dev</span>:
+      <span className={styles.path}>~</span>
+      {'$ '}
       <span>{text.substring(0, textIdx)}</span>
-      <span style={{ visibility: blinking && cursorOn ? 'visible' : 'hidden' }}>
-        _
-      </span>
+      <span
+        aria-hidden="true"
+        className={styles.cursor}
+        style={{ visibility: blinking && cursorOn ? 'visible' : 'hidden' }}
+      />
     </div>
   );
 };
