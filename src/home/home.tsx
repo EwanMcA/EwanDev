@@ -59,13 +59,15 @@ const Home: FC = () => {
   return (
     <section className={styles.homepage} id="home">
       <div className={styles.images}>
-        <img
-          src={profileInk}
-          alt="Ewan McAndrew Profile Illustration"
-          width={370}
-          height={491}
-          className={[styles.profile, 'fade-element'].join(' ')}
-        />
+        <div className={styles.inkOnPaper}>
+          <img
+            src={profileInk}
+            alt="Ewan McAndrew Profile Illustration"
+            width={370}
+            height={491}
+            className={[styles.profile, 'fade-element'].join(' ')}
+          />
+        </div>
       </div>
       <nav className={styles.menu}>
         <ul>

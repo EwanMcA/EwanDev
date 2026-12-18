@@ -11,7 +11,28 @@
     flex-direction: row;
   }
 
+  // Makes the illustration look drawn on the page rather than pasted on:
+  // multiply lets the paper texture show through the image's light tones,
+  // and the uneven feathered mask dissolves the rectangular edges.
+  // Kept on a wrapper so it doesn't clash with the scroll mask on .profile.
+  .inkOnPaper {
+    display: flex;
+    mix-blend-mode: multiply;
+    $edge-mask: radial-gradient(
+      ellipse 52% 58% at 50% 42%,
+      black 60%,
+      transparent 100%
+    );
+    // Short fade at the top only: the hat sits right against that edge.
+    $top-mask: linear-gradient(to bottom, transparent, black 7%);
+    -webkit-mask-image: $edge-mask, $top-mask;
+    -webkit-mask-composite: source-in;
+    mask-image: $edge-mask, $top-mask;
+    mask-composite: intersect;
+  }
+
   .profile {
+    filter: brightness(1.06) contrast(1.1);
     height: 35vh;
     width: auto;
 
