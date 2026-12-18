@@ -11,7 +11,24 @@
     flex-direction: row;
   }
 
+  // Makes the illustration look drawn on the page rather than pasted on:
+  // multiply lets the paper texture show through the image's light tones,
+  // and the uneven feathered mask dissolves the rectangular edges.
+  // Kept on a wrapper so it doesn't clash with the scroll mask on .profile.
+  .inkOnPaper {
+    display: flex;
+    mix-blend-mode: multiply;
+    $edge-mask: radial-gradient(
+      ellipse 52% 58% at 50% 42%,
+      black 60%,
+      transparent 100%
+    );
+    -webkit-mask-image: $edge-mask;
+    mask-image: $edge-mask;
+  }
+
   .profile {
+    filter: brightness(1.06) contrast(1.1);
     height: 35vh;
     width: auto;
 
