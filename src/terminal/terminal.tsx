@@ -59,7 +59,7 @@ const Terminal = () => {
           </span>
           <span className={styles.response}>
             2026 Senior Software Engineer -{' '}
-            <a href="https://www.mintel.com">Vanta</a>
+            <a href="https://www.vanta.com/">Vanta</a>
           </span>
         </Response>
       ),
