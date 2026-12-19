@@ -2,30 +2,33 @@
 
 .terminal {
   box-sizing: border-box;
-  color: black;
+  color: #d0d6d0;
   display: flex;
   flex-direction: column;
+  font-family: 'JetBrains Mono', Menlo, Consolas, monospace;
+  font-size: 0.875rem;
   height: 100%;
+  line-height: 1.5;
   overflow: auto;
-  padding: 0 2rem;
+  padding: 1.5rem 2rem;
+  scrollbar-color: #2e3a33 transparent;
+  text-shadow: 0 0 4px rgba(180, 255, 200, 0.25);
   scroll-behavior: smooth;
   width: 100%;
 
   @include responsive.lg {
-    padding: 0 4rem;
+    font-size: 1rem;
+    padding: 2rem 2.5rem;
   }
 }
 
 .terminal::-webkit-scrollbar {
-  width: 1em;
-}
-
-.terminal::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+  width: 0.6em;
 }
 
 .terminal::-webkit-scrollbar-thumb {
-  background-color: #555;
+  background-color: #2e3a33;
+  border-radius: 4px;
 }
 
 span.response {
@@ -33,20 +36,24 @@ span.response {
 }
 
 .response {
-  @include responsive.lg {
-    font-size: 1rem;
-  }
+  margin: 0;
 }
 
-a {
-  color: #55b;
+p.response + p.response {
+  margin-top: 1em;
+}
+
+.terminal a {
+  color: #6fc3df;
   text-decoration: underline;
+  text-underline-offset: 2px;
 
   &:hover,
   &:focus-visible {
-    color: #333;
-    outline: 2px solid #55b;
-    outline-offset: 2px;
+    background: #6fc3df;
+    color: #0a0d0b;
+    outline: none;
+    text-shadow: none;
   }
 }
 

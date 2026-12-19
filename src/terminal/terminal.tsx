@@ -108,6 +108,14 @@ const Terminal = () => {
         }
         return null;
       })}
+      {step >= COMMANDS.length && (
+        <TerminalText
+          text=""
+          animate={false}
+          onAnimationComplete={incStep}
+          hang
+        />
+      )}
     </div>
   );
 };
