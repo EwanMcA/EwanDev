@@ -4,7 +4,7 @@ import fluid from './fluid.jpg';
 import placeholder from './placeholder.jpeg';
 import styles from './projects.module.scss';
 import routiner from './routiner.jpg';
-import this_site from './this_site.webp';
+import systemic from './systemic.webp';
 
 type ProjectProps = {
   images: string[];
@@ -52,6 +52,13 @@ const Projects = () => {
     <section className={styles.projects} id="projects">
       <div className={styles.inkTop} />
       <Project
+        images={[systemic]}
+        title="Systemic"
+        description="A playable village automation game."
+        link="https://systemic-app-8sinn.ondigitalocean.app/scenario/3"
+        linkText="Play"
+      />
+      <Project
         images={[routiner]}
         title="RoutineR"
         description="Android app for keeping track of routines."
@@ -64,13 +71,6 @@ const Projects = () => {
         description="Web app to support tabletop gaming."
         link="https://github.com/EwanMcA/BattleSheet"
         linkText="GitHub"
-      />
-      <Project
-        images={[this_site]}
-        title="This site"
-        description="My personal site, built with React."
-        link="https://github.com/EwanMcA/EwanDev"
-        linkText="Github"
       />
       <Project
         images={[placeholder]}
