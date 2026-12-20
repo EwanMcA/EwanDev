@@ -15,8 +15,8 @@
 }
 
 // Everything lies flat on the parchment, seen from above. The stylus
-// lies below the tablet; on narrow screens the coffee sits beside it,
-// on wide screens to the right of the tablet.
+// and coffee sit together below the tablet on narrow screens, and by
+// its bottom-right corner on wide screens.
 .desk {
   align-items: center;
   column-gap: 1.5rem;
@@ -36,7 +36,7 @@
   @include responsive.lg {
     grid-template-areas:
       '. tablet coffee'
-      '. stylus .';
+      '. stylus coffee';
     column-gap: 1rem;
     grid-template-columns: 1fr minmax(0, 60%) 1fr;
     margin-top: 12vh;
@@ -96,7 +96,8 @@
   @include responsive.lg {
     --length: clamp(260px, 22vw, 380px);
 
-    margin-left: -8%;
+    justify-self: end;
+    margin-right: 2%;
   }
 }
 
@@ -115,9 +116,10 @@
   width: 130px;
 
   @include responsive.lg {
+    // Spans the stylus row too, so the mug sits by the tablet's
+    // bottom-right corner, next to the stylus.
     align-self: end;
     justify-self: start;
-    margin-bottom: 2vh;
     width: clamp(230px, 18.5vw, 380px);
   }
 }
