@@ -1,0 +1,65 @@
+.coffee {
+  aspect-ratio: 200 / 160;
+  position: relative;
+}
+
+.mug,
+.steam {
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  position: absolute;
+  width: 100%;
+}
+
+.mug {
+  // Light from the top left, so the shadow falls down and to the right.
+  // A tight contact shadow plus a softer cast shadow.
+  filter: drop-shadow(1px 2px 1.5px rgba(40, 30, 20, 0.3))
+    drop-shadow(6px 10px 8px rgba(40, 30, 20, 0.22));
+}
+
+// Seen from above, steam rises towards the viewer: each wisp swells,
+// curls around the cup and fades, drifting off to one side.
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(0.6);
+  }
+  35% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(30px, -22px) rotate(35deg) scale(1.8);
+  }
+}
+
+.wisp {
+  animation: rise 6s ease-out infinite;
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 90px 80px;
+
+  &:nth-child(2) {
+    animation-delay: -1.5s;
+    animation-duration: 7s;
+  }
+
+  &:nth-child(3) {
+    animation-delay: -3.2s;
+    animation-duration: 6.5s;
+  }
+
+  &:nth-child(4) {
+    animation-delay: -4.8s;
+    animation-duration: 7.5s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wisp {
+    animation: none;
+    opacity: 0.25;
+  }
+}
