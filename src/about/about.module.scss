@@ -93,7 +93,8 @@
 
   grid-area: stylus;
   height: 32px;
-  justify-self: start;
+  // Rests against the mug's side of its cell.
+  justify-self: end;
   position: relative;
   width: var(--length);
 
@@ -101,11 +102,12 @@
     --length: clamp(240px, 18vw, 320px);
 
     // Sized to the diagonal stylus's bounding box, and resting at the
-    // bottom of its row so it lies just above the mug.
+    // bottom of its row, nudged down so it lies just above the mug.
     align-self: end;
     height: calc(var(--length) * 0.82);
     justify-self: start;
-    margin-left: 1rem;
+    margin-bottom: -1.25rem;
+    margin-left: 1.5rem;
     width: calc(var(--length) * 0.57);
 
     .stylus_svg {
