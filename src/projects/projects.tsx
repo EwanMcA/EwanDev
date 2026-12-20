@@ -3,7 +3,7 @@ import battlesheet from './battlesheet.png';
 import fluid from './fluid.jpg';
 import placeholder from './placeholder.jpeg';
 import styles from './projects.module.scss';
-import routiner from './routiner.jpg';
+import systemic from './systemic.webp';
 import this_site from './this_site.webp';
 
 type ProjectProps = {
@@ -52,11 +52,11 @@ const Projects = () => {
     <section className={styles.projects} id="projects">
       <div className={styles.inkTop} />
       <Project
-        images={[routiner]}
-        title="RoutineR"
-        description="Android app for keeping track of routines."
-        link="https://github.com/EwanMcA/RoutineR"
-        linkText="GitHub"
+        images={[systemic]}
+        title="Systemic"
+        description="A playable village automation game."
+        link="https://systemic-app-8sinn.ondigitalocean.app/scenario/3"
+        linkText="Play"
       />
       <Project
         images={[battlesheet]}
