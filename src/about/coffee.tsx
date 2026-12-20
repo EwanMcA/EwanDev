@@ -6,10 +6,21 @@ const Coffee: React.FC<{ className?: string }> = ({ className }) => (
   <div className={[styles.coffee, className].join(' ')} aria-hidden="true">
     <svg className={styles.mug} viewBox="0 0 200 160">
       <defs>
-        <radialGradient id="coffee-ceramic" cx="40%" cy="35%" r="70%">
+        {/* The outer edge darkens as the ceramic curves away from the
+            light, which defines the mug's shape without an outline. */}
+        <radialGradient id="coffee-ceramic" cx="42%" cy="38%" r="62%">
           <stop offset="0%" stopColor="#fdfbf6" />
-          <stop offset="100%" stopColor="#e4ddcf" />
+          <stop offset="75%" stopColor="#efe9dd" />
+          <stop offset="100%" stopColor="#c9bfac" />
         </radialGradient>
+        <linearGradient id="coffee-handle" x1="0" x2="0.3" y1="0" y2="1">
+          <stop offset="0%" stopColor="#f8f5ee" />
+          <stop offset="100%" stopColor="#cfc5b2" />
+        </linearGradient>
+        <linearGradient id="coffee-lip" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stopColor="#fff" stopOpacity="0.9" />
+          <stop offset="55%" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
         <radialGradient id="coffee-wall" cx="50%" cy="50%" r="50%">
           <stop offset="85%" stopColor="#d9d1c1" />
           <stop offset="100%" stopColor="#f4f0e7" />
@@ -25,9 +36,7 @@ const Coffee: React.FC<{ className?: string }> = ({ className }) => (
       {/* Handle */}
       <path
         d="M140 66 h22 a14 14 0 0 1 14 14 a14 14 0 0 1 -14 14 h-22 z"
-        fill="url(#coffee-ceramic)"
-        stroke="#2b2620"
-        strokeWidth="1.5"
+        fill="url(#coffee-handle)"
       />
       <rect
         x="146"
@@ -40,13 +49,15 @@ const Coffee: React.FC<{ className?: string }> = ({ className }) => (
       />
 
       {/* Body, inner wall and coffee */}
+      <circle cx="90" cy="80" r="62" fill="url(#coffee-ceramic)" />
+      {/* Glossy lip catching the light */}
       <circle
         cx="90"
         cy="80"
-        r="62"
-        fill="url(#coffee-ceramic)"
-        stroke="#2b2620"
-        strokeWidth="1.5"
+        r="57"
+        fill="none"
+        stroke="url(#coffee-lip)"
+        strokeWidth="2"
       />
       <circle cx="90" cy="80" r="54" fill="url(#coffee-wall)" />
       <circle cx="90" cy="80" r="48" fill="url(#coffee-liquid)" />

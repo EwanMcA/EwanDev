@@ -14,7 +14,9 @@
 
 .mug {
   // Light from the top left, so the shadow falls down and to the right.
-  filter: drop-shadow(5px 9px 6px rgba(40, 30, 20, 0.35));
+  // A tight contact shadow plus a softer cast shadow.
+  filter: drop-shadow(1px 2px 1.5px rgba(40, 30, 20, 0.3))
+    drop-shadow(6px 10px 8px rgba(40, 30, 20, 0.22));
 }
 
 // Seen from above, steam rises towards the viewer: each wisp swells,

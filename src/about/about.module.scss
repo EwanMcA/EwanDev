@@ -14,9 +14,9 @@
   width: 100%;
 }
 
-// Everything lies flat on the parchment, seen from above. On narrow
-// screens the stylus and coffee sit below the tablet; on wide screens
-// they sit either side of it.
+// Everything lies flat on the parchment, seen from above. The stylus
+// lies below the tablet; on narrow screens the coffee sits beside it,
+// on wide screens to the right of the tablet.
 .desk {
   align-items: center;
   column-gap: 1.5rem;
@@ -34,9 +34,12 @@
   }
 
   @include responsive.lg {
-    grid-template-areas: 'stylus tablet coffee';
+    grid-template-areas:
+      '. tablet coffee'
+      '. stylus .';
     grid-template-columns: 1fr minmax(0, 68%) 1fr;
-    margin-top: 15vh;
+    margin-top: 12vh;
+    row-gap: 1.5rem;
     width: 100%;
   }
 }
@@ -81,34 +84,29 @@
 }
 
 .stylus {
+  --length: min(50vw, 280px);
+
   grid-area: stylus;
   height: 32px;
   justify-self: start;
   position: relative;
-  width: min(50vw, 280px);
+  width: var(--length);
 
   @include responsive.lg {
-    height: 50vh;
-    justify-self: end;
-    width: auto;
+    --length: clamp(260px, 22vw, 380px);
+
+    margin-left: 4%;
   }
 }
 
+// Drawn upright, so it's turned to lie across the desk.
 .stylus_svg {
   filter: drop-shadow(4px 7px 4px rgba(40, 30, 20, 0.35));
-  height: min(50vw, 280px);
+  height: var(--length);
   left: 50%;
   position: absolute;
   top: 50%;
   transform: translate(-50%, -50%) rotate(-84deg);
-
-  @include responsive.lg {
-    height: 100%;
-    left: auto;
-    position: static;
-    top: auto;
-    transform: rotate(-7deg);
-  }
 }
 
 .coffee {
