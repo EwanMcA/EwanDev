@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## Branches
+
+- Name branches to reflect their contents (e.g. `fix-login-redirect`, `add-dark-mode-toggle`), not generic or auto-generated names.
+
 ## Pull requests and issues
 
 - For visual changes, include a before / after screenshot in the PR description.
