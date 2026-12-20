@@ -100,7 +100,9 @@
   @include responsive.lg {
     --length: clamp(240px, 18vw, 320px);
 
-    // Sized to the diagonal stylus's bounding box.
+    // Sized to the diagonal stylus's bounding box, and resting at the
+    // bottom of its row so it lies just above the mug.
+    align-self: end;
     height: calc(var(--length) * 0.82);
     justify-self: start;
     margin-left: 1rem;
