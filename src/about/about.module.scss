@@ -38,7 +38,9 @@
       '. tablet coffee'
       '. stylus coffee';
     column-gap: 1rem;
-    grid-template-columns: 1fr minmax(0, 60%) 1fr;
+    // The left margin is empty, so it gives up some room to keep the
+    // right one wide enough for the mug.
+    grid-template-columns: 0.7fr minmax(0, 65%) 1fr;
     margin-top: 12vh;
     row-gap: 1.5rem;
     width: 100%;
@@ -62,6 +64,7 @@
 
   @include responsive.lg {
     border-radius: 32px;
+    height: 64vh;
     padding: 1.6rem;
   }
 
