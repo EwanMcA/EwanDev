@@ -32,12 +32,7 @@ const Stylus: React.FC<{ className?: string }> = ({ className }) => (
 
     {/* Tapered grip and nib */}
     <path d="M5 270 L12 304 H18 L25 270 z" fill="url(#stylus-metal)" />
-    <path
-      d="M12 304 L15 314 L18 304 z"
-      fill="#f4f2ec"
-      stroke="#6c6d6b"
-      strokeWidth="0.75"
-    />
+    <path d="M12 304 L15 314 L18 304 z" fill="#f4f2ec" />
   </svg>
 );
 
