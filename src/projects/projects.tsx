@@ -3,8 +3,8 @@ import battlesheet from './battlesheet.png';
 import fluid from './fluid.jpg';
 import placeholder from './placeholder.jpeg';
 import styles from './projects.module.scss';
+import routiner from './routiner.jpg';
 import systemic from './systemic.webp';
-import this_site from './this_site.webp';
 
 type ProjectProps = {
   images: string[];
@@ -59,18 +59,18 @@ const Projects = () => {
         linkText="Play"
       />
       <Project
+        images={[routiner]}
+        title="RoutineR"
+        description="Android app for keeping track of routines."
+        link="https://github.com/EwanMcA/RoutineR"
+        linkText="GitHub"
+      />
+      <Project
         images={[battlesheet]}
         title="Battlesheet"
         description="Web app to support tabletop gaming."
         link="https://github.com/EwanMcA/BattleSheet"
         linkText="GitHub"
-      />
-      <Project
-        images={[this_site]}
-        title="This site"
-        description="My personal site, built with React."
-        link="https://github.com/EwanMcA/EwanDev"
-        linkText="Github"
       />
       <Project
         images={[placeholder]}
