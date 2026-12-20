@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client';
 import About from './about';
 import Contact from './contact';
 import Home from './home';
-import Projects from './projects';
 
 import './index.scss';
 
@@ -11,7 +10,6 @@ const App = () => (
   <main>
     <Home />
     <About />
-    <Projects />
     <Contact />
   </main>
 );

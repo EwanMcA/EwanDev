@@ -1,17 +1,29 @@
 @use '../responsive';
 
 .about {
+  // Each unit of scroll advances the tablet by one command or project.
+  --unit: 45vh;
+
+  height: calc(100vh + var(--units) * var(--unit));
   position: relative;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  padding: 1rem;
 }
 
-.terminal-container {
+// Where the projects app has just opened, for links to #projects.
+.projects_anchor {
+  position: absolute;
+  top: calc(var(--projects-at) * var(--unit));
+}
+
+// Holds the desk in view while the section scrolls past.
+.stage {
+  align-items: center;
   box-sizing: border-box;
-  flex: 1;
-  width: 100%;
+  display: flex;
+  height: 100vh;
+  height: 100svh;
+  padding: 1rem;
+  position: sticky;
+  top: 0;
 }
 
 // Everything lies flat on the parchment, seen from above. The stylus
@@ -25,7 +37,7 @@
     'tablet tablet'
     'stylus coffee';
   grid-template-columns: 1fr auto;
-  margin: 10vh auto auto;
+  margin: auto;
   row-gap: 2rem;
   width: 100%;
 
@@ -42,7 +54,6 @@
     // right one wide enough for the mug.
     grid-template-columns: 0.5fr minmax(0, 65%) 1fr;
     grid-template-rows: 1fr auto;
-    margin-top: 12vh;
     row-gap: 0;
     width: 100%;
   }
@@ -144,7 +155,6 @@
   box-shadow:
     inset 0 0 0 2px #050605,
     inset 0 0 40px rgba(0, 0, 0, 0.9);
-  margin: auto;
   height: 100%;
   overflow: hidden;
   position: relative;
@@ -162,5 +172,22 @@
     inset: 0;
     pointer-events: none;
     position: absolute;
+  }
+}
+
+// The terminal and projects app are stacked on the screen, and the
+// current one fades in over the other.
+.app {
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s;
+  visibility: hidden;
+
+  &.current {
+    opacity: 1;
+    visibility: visible;
   }
 }

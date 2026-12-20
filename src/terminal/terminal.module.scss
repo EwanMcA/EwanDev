@@ -9,9 +9,10 @@
   font-size: 0.875rem;
   height: 100%;
   line-height: 1.5;
-  overflow: auto;
+  // Scrolled from code to keep the newest line in view, so wheel and
+  // touch scrolling pass through to the page, which drives the terminal.
+  overflow: hidden;
   padding: 1.5rem 2rem;
-  scrollbar-color: #2e3a33 transparent;
   text-shadow: 0 0 4px rgba(180, 255, 200, 0.25);
   scroll-behavior: smooth;
   width: 100%;
@@ -20,15 +21,6 @@
     font-size: 1rem;
     padding: 2rem 2.5rem;
   }
-}
-
-.terminal::-webkit-scrollbar {
-  width: 0.6em;
-}
-
-.terminal::-webkit-scrollbar-thumb {
-  background-color: #2e3a33;
-  border-radius: 4px;
 }
 
 span.response {
