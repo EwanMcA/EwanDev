@@ -1,1 +1,2 @@
-export { default } from './projects';
+export { default } from './projects_app';
+export { PROJECTS } from './data';
