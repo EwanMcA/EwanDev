@@ -38,7 +38,7 @@
       '. tablet coffee'
       '. stylus .';
     column-gap: 1rem;
-    grid-template-columns: 1fr minmax(0, 64%) 1fr;
+    grid-template-columns: 1fr minmax(0, 60%) 1fr;
     margin-top: 12vh;
     row-gap: 1.5rem;
     width: 100%;
@@ -118,7 +118,7 @@
     align-self: end;
     justify-self: start;
     margin-bottom: 2vh;
-    width: clamp(200px, 16vw, 320px);
+    width: clamp(230px, 18.5vw, 380px);
   }
 }
 
