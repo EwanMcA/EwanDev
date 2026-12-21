@@ -1,5 +1,6 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 
+import useHash from '../hooks/useHash';
 import ProjectsApp from '../projects';
 import Terminal from '../terminal';
 import { cx } from '../utils';
@@ -8,10 +9,15 @@ import Coffee from './coffee';
 import Stylus from './stylus';
 
 const About = () => {
-  // The terminal plays out on its own, then opens the projects app.
-  const [appOpen, setAppOpen] = useState(false);
+  // The tablet shows the projects app at #projects, and the terminal
+  // everywhere else.
+  const projectsOpen = useHash() === '#projects';
   const [activeProject, setActiveProject] = useState(0);
-  const openApp = useCallback(() => setAppOpen(true), []);
+
+  // Once projects have been opened, the terminal is shown finished rather
+  // than typing from the start, even if they were opened before it was.
+  const [seenProjects, setSeenProjects] = useState(projectsOpen);
+  if (projectsOpen && !seenProjects) setSeenProjects(true);
 
   return (
     <section className={styles.about} id="about">
@@ -19,13 +25,17 @@ const About = () => {
         <div className={styles.tablet} id="projects">
           <section className={styles.screen}>
             <div
-              className={cx(styles.app, !appOpen && styles.current)}
-              inert={appOpen}
+              className={cx(styles.app, !projectsOpen && styles.current)}
+              inert={projectsOpen}
             >
-              <Terminal onFinish={openApp} />
+              <Terminal
+                key={String(seenProjects)}
+                complete={seenProjects}
+                active={!projectsOpen}
+              />
             </div>
             <ProjectsApp
-              open={appOpen}
+              open={projectsOpen}
               active={activeProject}
               onSelect={setActiveProject}
             />

@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-import { PROJECTS } from '../projects';
 import TerminalText from '../terminal_text';
 import styles from './terminal.module.scss';
 
@@ -61,44 +60,58 @@ const COMMANDS = [
       </>
     ),
   },
-  {
-    text: 'projects --all --with-screenshots',
-    response: (
-      <>
-        <span className={styles.response}>
-          Found {PROJECTS.length} projects.
-        </span>
-        <span className={styles.response}>Opening projects.app…</span>
-      </>
-    ),
-  },
 ];
 
-// How long the last response stays on screen before onFinish is called.
-const FINISH_DELAY_MS = 1500;
+// Typed after the commands and left waiting for Enter, which opens the
+// projects page.
+const OPEN_PROJECTS = 'projects --all --with-screenshots';
+// Every command has been answered and OPEN_PROJECTS has been typed.
+const DONE = COMMANDS.length + 1;
+
+// Elements that handle Enter themselves, so it shouldn't open projects.
+const INTERACTIVE = 'a, button, input, select, textarea, [contenteditable]';
 
 type TerminalProps = {
-  // Called once every command has been typed and answered.
-  onFinish: () => void;
+  // Show every line at once, rather than typing them out.
+  complete: boolean;
+  // Whether the terminal is the app on screen, so Enter can open projects.
+  active: boolean;
 };
 
-const Terminal = ({ onFinish }: TerminalProps) => {
+const Terminal = ({ complete, active }: TerminalProps) => {
   const ref = useRef<HTMLDivElement>(null);
-  // The command being typed; every earlier one has been answered.
-  const [step, setStep] = useState(0);
+  // The line being typed; every earlier command has been answered.
+  const [step, setStep] = useState(complete ? DONE : 0);
   const advance = () => setStep((s) => s + 1);
-  const finished = step >= COMMANDS.length;
+  const done = step >= DONE;
 
   // Keep the newest line in view, as a terminal does.
   useLayoutEffect(() => {
     if (ref.current) ref.current.scrollTop = ref.current.scrollHeight;
   });
 
+  // Once it's waiting, Enter opens projects while the tablet is on screen.
   useEffect(() => {
-    if (!finished) return;
-    const timeout = setTimeout(onFinish, FINISH_DELAY_MS);
-    return () => clearTimeout(timeout);
-  }, [finished, onFinish]);
+    if (!done || !active) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Enter' || event.repeat) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+        return;
+      }
+      if (
+        event.target instanceof Element &&
+        event.target.closest(INTERACTIVE)
+      ) {
+        return;
+      }
+      const rect = ref.current?.getBoundingClientRect();
+      if (!rect || rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+      event.preventDefault();
+      window.location.hash = 'projects';
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [done, active]);
 
   return (
     <div
@@ -117,14 +130,24 @@ const Terminal = ({ onFinish }: TerminalProps) => {
           {ix < step && cmd.response}
         </div>
       ))}
-      {/* A trailing empty prompt follows the last command, as in a real shell. */}
-      {finished && (
-        <TerminalText
-          text=""
-          animate={false}
-          onAnimationComplete={advance}
-          hang
-        />
+      {step >= COMMANDS.length && (
+        <div>
+          <TerminalText
+            text={OPEN_PROJECTS}
+            animate={!done}
+            onAnimationComplete={advance}
+            hang
+          />
+          {done && (
+            <a
+              href="#projects"
+              className={styles.enter}
+              aria-label="Enter: open projects"
+            >
+              Enter <span aria-hidden="true">{'\u21A9\uFE0E'}</span>
+            </a>
+          )}
+        </div>
       )}
     </div>
   );
