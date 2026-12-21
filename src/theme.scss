@@ -1,6 +1,15 @@
 // Ink on the paper page.
 $ink: #333;
 
+// The paper the page is drawn on. Home, the pinned stage and Contact
+// each carry their own, so the stage's can hold still while it's pinned,
+// and each lines its tiles up with its neighbour's where they meet.
+@mixin paper {
+  background: url('./overlay.webp');
+  background-blend-mode: multiply;
+  background-color: #fffcf1;
+}
+
 // The tablet's screen.
 $screen-bg: #0a0d0b;
 $screen-text: #d0d6d0;

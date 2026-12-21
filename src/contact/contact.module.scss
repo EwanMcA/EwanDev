@@ -2,7 +2,13 @@
 @use '../theme';
 
 .contact {
+  @include theme.paper;
+
   align-items: center;
+  // Carries on from the pinned stage's paper, which ends a stage's height
+  // into its tiles, right where this section starts.
+  background-position: 0 -100vh;
+  background-position: 0 -100svh;
   display: flex;
   flex-direction: column;
   padding: 1rem 0 3rem;

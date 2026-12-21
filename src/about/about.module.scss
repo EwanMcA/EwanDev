@@ -6,6 +6,9 @@
   --unit: 45vh;
 
   height: calc(100vh + var(--units) * var(--unit));
+  // Keeps the stage's paper from spilling past the section. Unlike
+  // hidden, clip doesn't make a scroll container, so the stage still pins.
+  overflow: clip;
   position: relative;
 }
 
@@ -22,9 +25,25 @@
   display: flex;
   height: 100vh;
   height: 100svh;
+  isolation: isolate;
   padding: 1rem;
   position: sticky;
   top: 0;
+
+  // The stage's own paper, which holds still with it while it's pinned.
+  // Its tiles start at its top edge, where Home's end. It's as tall as
+  // the largest viewport so no moving paper shows below it when a phone's
+  // toolbar hides, and the section clips what's left when it unpins.
+  &::before {
+    @include theme.paper;
+
+    content: '';
+    height: 100vh;
+    height: 100lvh;
+    inset: 0 0 auto;
+    position: absolute;
+    z-index: -1;
+  }
 }
 
 // Everything lies flat on the parchment, seen from above. The stylus
