@@ -1,9 +1,10 @@
+import { cx } from '../utils';
 import styles from './coffee.module.scss';
 
 // A mug of coffee seen from directly above. The steam sits in its own
 // layer so the mug's drop shadow doesn't apply to it.
-const Coffee: React.FC<{ className?: string }> = ({ className }) => (
-  <div className={[styles.coffee, className].join(' ')} aria-hidden="true">
+const Coffee = ({ className }: { className?: string }) => (
+  <div className={cx(styles.coffee, className)} aria-hidden="true">
     <svg className={styles.mug} viewBox="0 0 200 160">
       <defs>
         {/* The outer edge darkens as the ceramic curves away from the

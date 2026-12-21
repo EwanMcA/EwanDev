@@ -1,14 +1,15 @@
 @use '../responsive';
+@use '../theme';
 
-$text: #d0d6d0;
-$muted: #7f8a83;
-$accent: #6fc3df;
-$line: #1f2924;
+$text: theme.$screen-text;
+$muted: theme.$screen-muted;
+$accent: theme.$screen-accent;
+$line: theme.$screen-line;
 
 .app {
   color: $text;
   display: grid;
-  font-family: 'JetBrains Mono', Menlo, Consolas, monospace;
+  font-family: theme.$mono;
   font-size: 0.8rem;
   grid-template-rows: auto minmax(0, 1fr) auto;
   inset: 0;
@@ -110,16 +111,7 @@ $line: #1f2924;
   }
 
   a {
-    color: $accent;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-
-    &:hover,
-    &:focus-visible {
-      background: $accent;
-      color: #0a0d0b;
-      outline: none;
-    }
+    @include theme.screen-link;
   }
 }
 

@@ -1,14 +1,15 @@
-import { useEffect, FC } from 'react';
+import { useEffect } from 'react';
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+import { cx } from '../utils';
 import styles from './home.module.scss';
 import profileInk from './profileInk.svg';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const Home: FC = () => {
+const Home = () => {
   useEffect(() => {
     const ctx = gsap.context(() => {
       // General fade for elements
@@ -47,15 +48,6 @@ const Home: FC = () => {
     return () => ctx.revert();
   }, []);
 
-  // TODO: add back
-  //<img
-  //src={inkGif}
-  //alt=""
-  //height={200}
-  //width={100}
-  //className={['fade-element', styles.drip].join(' ')}
-  ///>
-
   return (
     <section className={styles.homepage} id="home">
       <div className={styles.images}>
@@ -65,7 +57,7 @@ const Home: FC = () => {
             alt="Ewan McAndrew Profile Illustration"
             width={370}
             height={491}
-            className={[styles.profile, 'fade-element'].join(' ')}
+            className={cx(styles.profile, 'fade-element')}
           />
         </div>
       </div>

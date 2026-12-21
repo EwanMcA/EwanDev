@@ -1,0 +1,39 @@
+// Ink on the paper page.
+$ink: #333;
+
+// The tablet's screen.
+$screen-bg: #0a0d0b;
+$screen-text: #d0d6d0;
+$screen-muted: #7f8a83;
+$screen-accent: #6fc3df;
+$screen-line: #1f2924;
+$mono: 'JetBrains Mono', Menlo, Consolas, monospace;
+
+// A link on the paper, underlined as it's hovered or focused.
+@mixin paper-link {
+  border-bottom: 2px solid transparent;
+  color: $ink;
+  text-decoration: none;
+  transition: border-color 0.5s ease-in;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $ink;
+    outline: none;
+  }
+}
+
+// A link on the screen, highlighted as it's hovered or focused.
+@mixin screen-link {
+  color: $screen-accent;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover,
+  &:focus-visible {
+    background: $screen-accent;
+    color: $screen-bg;
+    outline: none;
+    text-shadow: none;
+  }
+}

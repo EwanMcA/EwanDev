@@ -1,8 +1,6 @@
-import { FC } from 'react';
-
 import styles from './contact.module.scss';
 
-const Contact: FC = () => (
+const Contact = () => (
   <section className={styles.contact} id="contact">
     <nav className={styles.nav}>
       <ul>

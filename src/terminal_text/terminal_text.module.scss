@@ -1,4 +1,4 @@
-@use '../responsive';
+@use '../theme';
 
 .terminal_text {
   margin: 1.25em 0 0.25em;
@@ -20,7 +20,7 @@
 }
 
 .cursor {
-  background: #d0d6d0;
+  background: theme.$screen-text;
   box-shadow: 0 0 6px rgba(180, 255, 200, 0.4);
   display: inline-block;
   height: 1.15em;
