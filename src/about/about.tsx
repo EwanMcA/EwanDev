@@ -12,7 +12,6 @@ const About = () => {
   // The tablet shows the projects app at #projects, and the terminal
   // everywhere else.
   const projectsOpen = useHash() === '#projects';
-  const [activeProject, setActiveProject] = useState(0);
 
   // Once projects have been opened, the terminal is shown finished rather
   // than typing from the start, even if they were opened before it was.
@@ -34,11 +33,7 @@ const About = () => {
                 active={!projectsOpen}
               />
             </div>
-            <ProjectsApp
-              open={projectsOpen}
-              active={activeProject}
-              onSelect={setActiveProject}
-            />
+            <ProjectsApp open={projectsOpen} />
           </section>
         </div>
         <div className={styles.stylus}>
