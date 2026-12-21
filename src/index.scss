@@ -1,5 +1,3 @@
-@use './theme';
-
 @import url(https://fonts.googleapis.com/css2?family=Raleway);
 @import url(https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap);
 
@@ -9,8 +7,6 @@ html {
 }
 
 body {
-  @include theme.paper;
-
   font-family: Raleway;
   margin: 0;
   min-height: 100vh;
@@ -18,5 +14,24 @@ body {
 
   &::-webkit-scrollbar {
     display: none;
+  }
+
+  // The paper, fixed behind the whole page so it never moves as the page
+  // scrolls over it. It's a layer rather than a fixed background, which
+  // iOS ignores and other browsers repaint on every scroll. It's as tall
+  // as the large viewport, so it still fills the screen once a mobile
+  // browser's bars retract.
+  &::before {
+    background: url('./overlay.webp');
+    background-blend-mode: multiply;
+    background-color: #fffcf1;
+    content: '';
+    height: 100vh;
+    height: 100lvh;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: -1;
   }
 }

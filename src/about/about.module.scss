@@ -6,9 +6,6 @@
   --unit: 45vh;
 
   height: calc(100vh + var(--units) * var(--unit));
-  // Keeps the stage's paper from spilling over the contact section once
-  // the stage comes unpinned. Unlike hidden, clip leaves sticky working.
-  overflow: clip;
   position: relative;
 }
 
@@ -18,8 +15,7 @@
   top: calc(var(--projects-at) * var(--unit));
 }
 
-// Holds the desk in view while the section scrolls past. It carries
-// its own paper, so the paper holds still with the desk while pinned.
+// Holds the desk in view while the section scrolls past.
 .stage {
   align-items: center;
   box-sizing: border-box;
@@ -29,23 +25,6 @@
   padding: 1rem;
   position: sticky;
   top: 0;
-
-  // The stage fits the small viewport, but once a mobile browser's bars
-  // retract the viewport grows past it, so the paper reaches the large
-  // viewport's height. Otherwise the scrolling page paper would show
-  // through below it.
-  &::before {
-    @include theme.paper;
-
-    content: '';
-    height: 100vh;
-    height: 100lvh;
-    left: 0;
-    position: absolute;
-    right: 0;
-    top: 0;
-    z-index: -1;
-  }
 }
 
 // Everything lies flat on the parchment, seen from above. The stylus

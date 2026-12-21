@@ -2,11 +2,6 @@
 @use '../theme';
 
 .contact {
-  // Carries on from the bottom of the desk's stage, which is one
-  // viewport of paper below a tile boundary.
-  @include theme.paper(-100vh);
-  @include theme.paper(-100svh);
-
   align-items: center;
   display: flex;
   flex-direction: column;

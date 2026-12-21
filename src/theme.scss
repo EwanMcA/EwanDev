@@ -1,14 +1,6 @@
 // Ink on the paper page.
 $ink: #333;
 
-// The paper page. Sections lay it on themselves, offset so the texture
-// runs on unbroken from one section into the next.
-@mixin paper($y: 0) {
-  background: url('./overlay.webp') 0 $y;
-  background-blend-mode: multiply;
-  background-color: #fffcf1;
-}
-
 // The tablet's screen.
 $screen-bg: #0a0d0b;
 $screen-text: #d0d6d0;
