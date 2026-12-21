@@ -2,6 +2,9 @@
 @use '../theme';
 
 .homepage {
+  // Anchored to the bottom so a tile ends exactly where the desk begins.
+  @include theme.paper(100%);
+
   align-items: center;
   display: flex;
   flex-direction: column;

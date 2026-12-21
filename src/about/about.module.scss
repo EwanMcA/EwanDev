@@ -15,8 +15,11 @@
   top: calc(var(--projects-at) * var(--unit));
 }
 
-// Holds the desk in view while the section scrolls past.
+// Holds the desk in view while the section scrolls past. It carries
+// its own paper, so the paper holds still with the desk while pinned.
 .stage {
+  @include theme.paper;
+
   align-items: center;
   box-sizing: border-box;
   display: flex;
