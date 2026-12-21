@@ -1,4 +1,4 @@
-import { CSSProperties, useEffect, useRef } from 'react';
+import { CSSProperties, useRef } from 'react';
 
 import useScrollProgress from '../hooks/useScrollProgress';
 import ProjectsApp, { PROJECTS } from '../projects';
@@ -20,18 +20,6 @@ const About = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const fraction = useScrollProgress(sectionRef);
   const progress = clamp(LEAD_UNITS + fraction * PINNED_UNITS, 0, TOTAL_UNITS);
-
-  // How far the page has scrolled while the desk is pinned, so the paper
-  // background can hold still with it.
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const range = section.offsetHeight - window.innerHeight;
-    document.documentElement.style.setProperty(
-      '--pinned-scroll',
-      `${clamp(fraction, 0, 1) * range}px`,
-    );
-  }, [fraction]);
 
   const appOpen = progress >= COMMAND_COUNT;
   const activeProject = clamp(

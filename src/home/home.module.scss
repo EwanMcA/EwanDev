@@ -2,7 +2,11 @@
 @use '../theme';
 
 .homepage {
+  @include theme.paper;
+
   align-items: center;
+  // Ends on a tile's edge, where the pinned stage's paper begins.
+  background-position: 0 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -48,10 +52,10 @@
       black 66.66%,
       black 100%
     );
+    // Three times as tall as the image, so moving it from the bottom to
+    // the top sweeps the transparent part down over the image.
     -webkit-mask-size: 100% 300%;
     mask-size: 100% 300%;
-    -webkit-mask-position: 0% 100%;
-    mask-position: 0% 100%;
 
     @include responsive.md {
       height: 50vh;
