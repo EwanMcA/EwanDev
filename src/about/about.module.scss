@@ -1,4 +1,5 @@
 @use '../responsive';
+@use '../theme';
 
 .about {
   // Each unit of scroll advances the tablet by one command or project.
@@ -150,7 +151,11 @@
 }
 
 .screen {
-  background: radial-gradient(ellipse at center, #121815 0%, #0a0d0b 100%);
+  background: radial-gradient(
+    ellipse at center,
+    #121815 0%,
+    theme.$screen-bg 100%
+  );
   border-radius: 6px;
   box-shadow:
     inset 0 0 0 2px #050605,

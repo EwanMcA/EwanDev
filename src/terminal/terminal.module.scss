@@ -1,11 +1,12 @@
 @use '../responsive';
+@use '../theme';
 
 .terminal {
   box-sizing: border-box;
-  color: #d0d6d0;
+  color: theme.$screen-text;
   display: flex;
   flex-direction: column;
-  font-family: 'JetBrains Mono', Menlo, Consolas, monospace;
+  font-family: theme.$mono;
   font-size: 0.875rem;
   height: 100%;
   line-height: 1.5;
@@ -13,8 +14,8 @@
   // touch scrolling pass through to the page, which drives the terminal.
   overflow: hidden;
   padding: 1.5rem 2rem;
-  text-shadow: 0 0 4px rgba(180, 255, 200, 0.25);
   scroll-behavior: smooth;
+  text-shadow: 0 0 4px rgba(180, 255, 200, 0.25);
   width: 100%;
 
   @include responsive.lg {
@@ -36,72 +37,5 @@ p.response + p.response {
 }
 
 .terminal a {
-  color: #6fc3df;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-
-  &:hover,
-  &:focus-visible {
-    background: #6fc3df;
-    color: #0a0d0b;
-    outline: none;
-    text-shadow: none;
-  }
-}
-
-@keyframes glow {
-  0% {
-    stroke: var(--color, #333);
-  }
-  100% {
-    stroke: #aaa;
-  }
-}
-
-.enter-rect {
-  animation: 2s infinite alternate glow;
-  stroke: #313131;
-}
-
-.enter {
-  background: none;
-  border: none;
-  cursor: pointer;
-  min-height: 60px;
-  outline: none;
-  height: 50px;
-  width: 100px;
-  padding: 0;
-
-  &:hover,
-  &:focus-visible {
-    --color: #aaa;
-    outline: 2px solid #aaa;
-    outline-offset: 4px;
-    border-radius: 4px;
-  }
-
-  @include responsive.lg {
-    margin-left: 1rem;
-  }
-}
-
-.enter-svg {
-  height: 50px;
-  width: 100px;
-}
-
-.enter-link {
-  width: 100%;
-}
-
-.inline {
-  align-items: left;
-  display: flex;
-  flex-direction: column;
-
-  @include responsive.lg {
-    align-items: center;
-    flex-direction: row;
-  }
+  @include theme.screen-link;
 }

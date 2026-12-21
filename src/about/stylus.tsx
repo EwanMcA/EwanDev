@@ -1,5 +1,5 @@
 // A stylus seen from above, drawn upright with the nib at the bottom.
-const Stylus: React.FC<{ className?: string }> = ({ className }) => (
+const Stylus = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 30 320" aria-hidden="true">
     <defs>
       {/* Shading across the barrel makes it read as round. */}

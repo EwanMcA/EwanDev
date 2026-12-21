@@ -1,3 +1,4 @@
+import { cx } from '../utils';
 import { PROJECTS } from './data';
 import styles from './projects_app.module.scss';
 
@@ -10,7 +11,7 @@ type ProjectsAppProps = {
 // Opened by the terminal's `projects` command, showing one project at a time.
 const ProjectsApp = ({ open, active, onSelect }: ProjectsAppProps) => (
   <div
-    className={[styles.app, open && styles.open].filter(Boolean).join(' ')}
+    className={cx(styles.app, open && styles.open)}
     inert={!open}
     role="region"
     aria-label="Projects"
@@ -25,9 +26,7 @@ const ProjectsApp = ({ open, active, onSelect }: ProjectsAppProps) => (
       {PROJECTS.map((project, ix) => (
         <article
           key={project.title}
-          className={[styles.page, ix === active && styles.current]
-            .filter(Boolean)
-            .join(' ')}
+          className={cx(styles.page, ix === active && styles.current)}
           inert={ix !== active}
         >
           <div className={styles.shot}>

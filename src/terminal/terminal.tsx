@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 
 import { PROJECTS } from '../projects';
 import TerminalText from '../terminal_text';
+import { clamp } from '../utils';
 import styles from './terminal.module.scss';
 
 const COMMANDS = [
@@ -110,7 +111,7 @@ const Terminal = ({ progress }: TerminalProps) => {
       aria-label="Terminal Portfolio"
     >
       {visible.map((cmd, ix) => {
-        const typing = Math.min(Math.max((progress - ix) / TYPING_END, 0), 1);
+        const typing = clamp((progress - ix) / TYPING_END, 0, 1);
         return (
           <div key={cmd.text}>
             <TerminalText

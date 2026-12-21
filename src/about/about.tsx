@@ -3,6 +3,7 @@ import { CSSProperties, useEffect, useRef } from 'react';
 import useScrollProgress from '../hooks/useScrollProgress';
 import ProjectsApp, { PROJECTS } from '../projects';
 import Terminal, { COMMAND_COUNT } from '../terminal';
+import { clamp, cx } from '../utils';
 import styles from './about.module.scss';
 import Coffee from './coffee';
 import Stylus from './stylus';
@@ -15,10 +16,7 @@ const TOTAL_UNITS = COMMAND_COUNT + PROJECTS.length;
 const LEAD_UNITS = 0.5;
 const PINNED_UNITS = TOTAL_UNITS - LEAD_UNITS;
 
-const clamp = (value: number, min: number, max: number) =>
-  Math.min(Math.max(value, min), max);
-
-const About: React.FC = () => {
+const About = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const fraction = useScrollProgress(sectionRef);
   const progress = clamp(LEAD_UNITS + fraction * PINNED_UNITS, 0, TOTAL_UNITS);
@@ -72,9 +70,7 @@ const About: React.FC = () => {
           <div className={styles.tablet}>
             <section className={styles.screen}>
               <div
-                className={[styles.app, !appOpen && styles.current]
-                  .filter(Boolean)
-                  .join(' ')}
+                className={cx(styles.app, !appOpen && styles.current)}
                 inert={appOpen}
               >
                 <Terminal progress={progress} />

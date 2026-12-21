@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import styles from './terminal_text.module.scss';
 
@@ -11,7 +11,7 @@ type TerminalTextProps = {
   cursor: boolean;
 };
 
-const TerminalText: FC<TerminalTextProps> = ({ text, typed, cursor }) => {
+const TerminalText = ({ text, typed, cursor }: TerminalTextProps) => {
   const [cursorOn, setCursorOn] = useState(true);
 
   useEffect(() => {
