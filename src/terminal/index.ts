@@ -1,1 +1,1 @@
-export { default, COMMAND_COUNT } from './terminal';
+export { default } from './terminal';

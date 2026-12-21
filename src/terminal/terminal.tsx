@@ -1,8 +1,7 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { PROJECTS } from '../projects';
 import TerminalText from '../terminal_text';
-import { clamp } from '../utils';
 import styles from './terminal.module.scss';
 
 const COMMANDS = [
@@ -75,33 +74,31 @@ const COMMANDS = [
   },
 ];
 
-export const COMMAND_COUNT = COMMANDS.length;
-
-// Each command gets one unit of progress: its prompt appears as the
-// previous response does, it's typed over the first half of its unit,
-// and its response shows three quarters of the way through.
-const PROMPT_LEAD = 0.25;
-const TYPING_END = 0.5;
-const RESPONSE_AT = 0.75;
+// How long the last response stays on screen before onFinish is called.
+const FINISH_DELAY_MS = 1500;
 
 type TerminalProps = {
-  // Scroll progress, in commands.
-  progress: number;
+  // Called once every command has been typed and answered.
+  onFinish: () => void;
 };
 
-const Terminal = ({ progress }: TerminalProps) => {
+const Terminal = ({ onFinish }: TerminalProps) => {
   const ref = useRef<HTMLDivElement>(null);
-
-  // A trailing empty prompt follows the last command, as in a real shell.
-  const lines = [...COMMANDS, { text: '', response: null }];
-  const visible = lines.filter(
-    (_, ix) => progress >= ix - PROMPT_LEAD || ix === 0,
-  );
+  // The command being typed; every earlier one has been answered.
+  const [step, setStep] = useState(0);
+  const advance = () => setStep((s) => s + 1);
+  const finished = step >= COMMANDS.length;
 
   // Keep the newest line in view, as a terminal does.
   useLayoutEffect(() => {
     if (ref.current) ref.current.scrollTop = ref.current.scrollHeight;
   });
+
+  useEffect(() => {
+    if (!finished) return;
+    const timeout = setTimeout(onFinish, FINISH_DELAY_MS);
+    return () => clearTimeout(timeout);
+  }, [finished, onFinish]);
 
   return (
     <div
@@ -110,19 +107,25 @@ const Terminal = ({ progress }: TerminalProps) => {
       aria-live="polite"
       aria-label="Terminal Portfolio"
     >
-      {visible.map((cmd, ix) => {
-        const typing = clamp((progress - ix) / TYPING_END, 0, 1);
-        return (
-          <div key={cmd.text}>
-            <TerminalText
-              text={cmd.text}
-              typed={Math.round(typing * cmd.text.length)}
-              cursor={ix === visible.length - 1}
-            />
-            {progress >= ix + RESPONSE_AT && cmd.response}
-          </div>
-        );
-      })}
+      {COMMANDS.slice(0, step + 1).map((cmd, ix) => (
+        <div key={cmd.text}>
+          <TerminalText
+            text={cmd.text}
+            animate={ix === step}
+            onAnimationComplete={advance}
+          />
+          {ix < step && cmd.response}
+        </div>
+      ))}
+      {/* A trailing empty prompt follows the last command, as in a real shell. */}
+      {finished && (
+        <TerminalText
+          text=""
+          animate={false}
+          onAnimationComplete={advance}
+          hang
+        />
+      )}
     </div>
   );
 };
