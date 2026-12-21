@@ -1,12 +1,19 @@
+@use '../responsive';
+
 .contact {
   align-items: center;
   display: flex;
   flex-direction: column;
-  margin-top: 30vh;
+  padding: 1rem 0 3rem;
 }
 
 .nav {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
+
+  @include responsive.md {
+    font-size: 1.5rem;
+  }
+
   text-align: center;
 
   a {
@@ -24,13 +31,17 @@
 
   li {
     list-style: none;
-    margin: 4rem;
   }
 
   ul {
     display: flex;
-    flex-wrap: wrap;
+    gap: 2rem;
     justify-content: center;
+    margin: 0;
     padding: 0;
+
+    @include responsive.md {
+      gap: 8rem;
+    }
   }
 }
