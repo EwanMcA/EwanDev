@@ -2,7 +2,8 @@ import { RefObject, useEffect, useState } from 'react';
 
 // How far the page has scrolled through an element taller than the
 // viewport: 0 when its top meets the viewport's top, 1 when its bottom
-// meets the viewport's bottom.
+// meets the viewport's bottom. It isn't clamped, so it's negative while
+// the element is still coming into view and above 1 once it's leaving.
 const useScrollProgress = (ref: RefObject<HTMLElement | null>): number => {
   const [progress, setProgress] = useState(0);
 
@@ -14,7 +15,7 @@ const useScrollProgress = (ref: RefObject<HTMLElement | null>): number => {
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const range = rect.height - window.innerHeight;
-      setProgress(range > 0 ? Math.min(Math.max(-rect.top / range, 0), 1) : 0);
+      setProgress(range > 0 ? -rect.top / range : 0);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
