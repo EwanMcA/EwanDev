@@ -84,11 +84,26 @@ const Terminal = ({ complete, active }: TerminalProps) => {
   const [step, setStep] = useState(complete ? DONE : 0);
   const advance = () => setStep((s) => s + 1);
   const done = step >= DONE;
+  // Typing starts once the terminal is in view, not when the page loads.
+  const [started, setStarted] = useState(complete);
 
   // Keep the newest line in view, as a terminal does.
   useLayoutEffect(() => {
     if (ref.current) ref.current.scrollTop = ref.current.scrollHeight;
   });
+
+  useEffect(() => {
+    const el = ref.current;
+    if (started || !el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setStarted(true);
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [started]);
 
   // Once it's waiting, Enter opens projects while the tablet is on screen.
   useEffect(() => {
@@ -120,16 +135,26 @@ const Terminal = ({ complete, active }: TerminalProps) => {
       aria-live="polite"
       aria-label="Terminal Portfolio"
     >
-      {COMMANDS.slice(0, step + 1).map((cmd, ix) => (
-        <div key={cmd.text}>
-          <TerminalText
-            text={cmd.text}
-            animate={ix === step}
-            onAnimationComplete={advance}
-          />
-          {ix < step && cmd.response}
-        </div>
-      ))}
+      {/* Until then, an empty prompt waits with its cursor blinking. */}
+      {!started && (
+        <TerminalText
+          text=""
+          animate={false}
+          onAnimationComplete={advance}
+          hang
+        />
+      )}
+      {started &&
+        COMMANDS.slice(0, step + 1).map((cmd, ix) => (
+          <div key={cmd.text}>
+            <TerminalText
+              text={cmd.text}
+              animate={ix === step}
+              onAnimationComplete={advance}
+            />
+            {ix < step && cmd.response}
+          </div>
+        ))}
       {step >= COMMANDS.length && (
         <div>
           <TerminalText
