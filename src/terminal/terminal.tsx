@@ -49,6 +49,9 @@ const COMMANDS = [
     response: (
       <>
         <p className={styles.response}>
+          Senior software engineer with a decade of experience in full stack development.
+        </p>
+        <p className={styles.response}>
           I moved to London in 2019 from Brisbane Australia, where I studied
           physics and computer science at the&nbsp;
           <a href="https://about.uq.edu.au/">University of Queensland</a>.

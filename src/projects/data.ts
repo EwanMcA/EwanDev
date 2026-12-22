@@ -16,7 +16,7 @@ export const PROJECTS: Project[] = [
   {
     image: systemic,
     title: 'Systemic',
-    description: 'A playable village automation game.',
+    description: 'A village automation and resource acquisition game.',
     link: 'https://systemic-app-8sinn.ondigitalocean.app/scenario/3',
     linkText: 'Play',
   },
