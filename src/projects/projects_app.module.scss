@@ -45,6 +45,18 @@ $line: theme.$screen-line;
   }
 }
 
+// Back to the terminal.
+.back {
+  color: $text;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: $accent;
+    outline: none;
+  }
+}
+
 .pages {
   position: relative;
 }

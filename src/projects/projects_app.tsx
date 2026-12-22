@@ -8,7 +8,7 @@ type ProjectsAppProps = {
   onSelect: (index: number) => void;
 };
 
-// Opened by the terminal's `projects` command, showing one project at a time.
+// Opened from the terminal, showing one project at a time.
 const ProjectsApp = ({ open, active, onSelect }: ProjectsAppProps) => (
   <div
     className={cx(styles.app, open && styles.open)}
@@ -17,6 +17,9 @@ const ProjectsApp = ({ open, active, onSelect }: ProjectsAppProps) => (
     aria-label="Projects"
   >
     <header className={styles.bar}>
+      <a href="#about" className={styles.back}>
+        <span aria-hidden="true">←</span> about
+      </a>
       <span>projects.app</span>
       <span aria-hidden="true">
         {active + 1} / {PROJECTS.length}
