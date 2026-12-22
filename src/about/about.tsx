@@ -1,80 +1,40 @@
-import { CSSProperties, useRef } from 'react';
+import { useCallback, useState } from 'react';
 
-import useScrollProgress from '../hooks/useScrollProgress';
-import ProjectsApp, { PROJECTS } from '../projects';
-import Terminal, { COMMAND_COUNT } from '../terminal';
-import { clamp, cx } from '../utils';
+import ProjectsApp from '../projects';
+import Terminal from '../terminal';
+import { cx } from '../utils';
 import styles from './about.module.scss';
 import Coffee from './coffee';
 import Stylus from './stylus';
 
-// Scrolling through the section drives the tablet: one unit per terminal
-// command, then one per project once the projects app has opened.
-const TOTAL_UNITS = COMMAND_COUNT + PROJECTS.length;
-// The first part of `whoami` is typed as the tablet scrolls into view,
-// before it's pinned, so the screen isn't idle when it arrives.
-const LEAD_UNITS = 0.5;
-const PINNED_UNITS = TOTAL_UNITS - LEAD_UNITS;
-
 const About = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const fraction = useScrollProgress(sectionRef);
-  const progress = clamp(LEAD_UNITS + fraction * PINNED_UNITS, 0, TOTAL_UNITS);
-
-  const appOpen = progress >= COMMAND_COUNT;
-  const activeProject = clamp(
-    Math.floor(progress - COMMAND_COUNT),
-    0,
-    PROJECTS.length - 1,
-  );
-
-  // Choosing a project scrolls to the middle of its unit.
-  const selectProject = (ix: number) => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const top = section.getBoundingClientRect().top + window.scrollY;
-    const range = section.offsetHeight - window.innerHeight;
-    const unit = COMMAND_COUNT + ix + 0.5;
-    window.scrollTo({
-      top: top + ((unit - LEAD_UNITS) / PINNED_UNITS) * range,
-    });
-  };
+  // The terminal plays out on its own, then opens the projects app.
+  const [appOpen, setAppOpen] = useState(false);
+  const [activeProject, setActiveProject] = useState(0);
+  const openApp = useCallback(() => setAppOpen(true), []);
 
   return (
-    <section
-      ref={sectionRef}
-      className={styles.about}
-      id="about"
-      style={
-        {
-          '--units': PINNED_UNITS,
-          '--projects-at': COMMAND_COUNT + 0.5 - LEAD_UNITS,
-        } as CSSProperties
-      }
-    >
-      <div id="projects" className={styles.projects_anchor} />
-      <div className={styles.stage}>
-        <div className={styles.desk}>
-          <div className={styles.tablet}>
-            <section className={styles.screen}>
-              <div
-                className={cx(styles.app, !appOpen && styles.current)}
-                inert={appOpen}
-              >
-                <Terminal progress={progress} />
-              </div>
-              <ProjectsApp
-                open={appOpen}
-                active={activeProject}
-                onSelect={selectProject}
-              />
-            </section>
-          </div>
-          <div className={styles.stylus}>
-            <Stylus className={styles.stylus_svg} />
-          </div>
-          <Coffee className={styles.coffee} />
+    <section className={styles.about} id="about">
+      <div className={styles.desk}>
+        <div className={styles.tablet} id="projects">
+          <section className={styles.screen}>
+            <div
+              className={cx(styles.app, !appOpen && styles.current)}
+              inert={appOpen}
+            >
+              <Terminal onFinish={openApp} />
+            </div>
+            <ProjectsApp
+              open={appOpen}
+              active={activeProject}
+              onSelect={setActiveProject}
+            />
+          </section>
         </div>
+        <div className={styles.stylus}>
+          <Stylus className={styles.stylus_svg} />
+        </div>
+        <Coffee className={styles.coffee} />
       </div>
     </section>
   );

@@ -1,30 +1,9 @@
 @use '../responsive';
 @use '../theme';
 
+// The links row follows straight after, so the page ends below the desk.
 .about {
-  // Each unit of scroll advances the tablet by one command or project.
-  --unit: 45vh;
-
-  height: calc(100vh + var(--units) * var(--unit));
-  position: relative;
-}
-
-// Where the projects app has just opened, for links to #projects.
-.projects_anchor {
-  position: absolute;
-  top: calc(var(--projects-at) * var(--unit));
-}
-
-// Holds the desk in view while the section scrolls past.
-.stage {
-  align-items: center;
-  box-sizing: border-box;
-  display: flex;
-  height: 100vh;
-  height: 100svh;
   padding: 1rem;
-  position: sticky;
-  top: 0;
 }
 
 // Everything lies flat on the parchment, seen from above. The stylus

@@ -10,11 +10,10 @@
   font-size: 0.875rem;
   height: 100%;
   line-height: 1.5;
-  // Scrolled from code to keep the newest line in view, so wheel and
-  // touch scrolling pass through to the page, which drives the terminal.
-  overflow: hidden;
+  overflow: auto;
   padding: 1.5rem 2rem;
   scroll-behavior: smooth;
+  scrollbar-color: #2e3a33 transparent;
   text-shadow: 0 0 4px rgba(180, 255, 200, 0.25);
   width: 100%;
 
