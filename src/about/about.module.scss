@@ -1,8 +1,12 @@
 @use '../responsive';
 @use '../theme';
 
-// The links row follows straight after, so the page ends below the desk.
+// The last section, filling the window with the desk in the middle.
 .about {
+  align-content: center;
+  box-sizing: border-box;
+  display: grid;
+  min-height: 100vh;
   // Cuts off the clear margin around the mug's render, which would
   // otherwise let the page scroll sideways.
   overflow-x: clip;
@@ -158,6 +162,13 @@
   height: 100%;
   overflow: hidden;
   position: relative;
+  // It's the target of #contact, so this leaves the bezel in view, to land
+  // where #projects does.
+  scroll-margin-top: 1.2rem;
+
+  @include responsive.lg {
+    scroll-margin-top: 1.725rem;
+  }
 
   // The window reflected in the glass, as it is in the coffee. It's drawn
   // over the text, so it's kept faint and away from where lines start.
@@ -198,8 +209,8 @@
   }
 }
 
-// The terminal and projects app are stacked on the screen, and the
-// current one fades in over the other.
+// The terminal and apps are stacked on the screen, and the current one
+// fades in over the others.
 .app {
   inset: 0;
   opacity: 0;

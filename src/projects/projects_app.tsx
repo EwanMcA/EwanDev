@@ -1,4 +1,4 @@
-import { cx } from '../utils';
+import TabletApp from '../tablet_app';
 import { PROJECTS } from './data';
 import styles from './projects_app.module.scss';
 
@@ -8,19 +8,12 @@ type ProjectsAppProps = {
 
 // Opened from the terminal, laying out every project at once.
 const ProjectsApp = ({ open }: ProjectsAppProps) => (
-  <div
-    className={cx(styles.app, open && styles.open)}
-    inert={!open}
-    role="region"
-    aria-label="Projects"
+  <TabletApp
+    open={open}
+    label="Projects"
+    name="projects.app"
+    status={`${PROJECTS.length} projects`}
   >
-    <header className={styles.bar}>
-      <a href="#about" className={styles.back}>
-        <span aria-hidden="true">←</span> about
-      </a>
-      <span>projects.app</span>
-      <span>{PROJECTS.length} projects</span>
-    </header>
     <ul className={styles.grid}>
       {PROJECTS.map((project) => (
         <li key={project.title} className={styles.card}>
@@ -35,7 +28,7 @@ const ProjectsApp = ({ open }: ProjectsAppProps) => (
         </li>
       ))}
     </ul>
-  </div>
+  </TabletApp>
 );
 
 export default ProjectsApp;

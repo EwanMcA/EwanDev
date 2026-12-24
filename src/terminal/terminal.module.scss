@@ -39,6 +39,11 @@ p.response + p.response {
   @include theme.screen-link;
 }
 
+.or {
+  color: theme.$screen-muted;
+  margin-left: 0.8em;
+}
+
 // A key to press, glowing to draw the eye, which opens the projects page.
 @keyframes glow {
   to {
