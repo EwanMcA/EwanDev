@@ -1,88 +1,12 @@
 import { cx } from '../utils';
 import styles from './coffee.module.scss';
+import mug from './mug.webp';
 
-// A mug of coffee seen from directly above. The steam sits in its own
-// layer so the mug's drop shadow doesn't apply to it.
+// A mug of coffee seen from directly above, rendered from
+// blender/desk.blend with its shadow, and steam animated over it.
 const Coffee = ({ className }: { className?: string }) => (
   <div className={cx(styles.coffee, className)} aria-hidden="true">
-    <svg className={styles.mug} viewBox="0 0 200 160">
-      <defs>
-        {/* The outer edge darkens as the ceramic curves away from the
-            light, which defines the mug's shape without an outline. */}
-        <radialGradient id="coffee-ceramic" cx="42%" cy="38%" r="62%">
-          <stop offset="0%" stopColor="#fdfbf6" />
-          <stop offset="75%" stopColor="#efe9dd" />
-          <stop offset="100%" stopColor="#c9bfac" />
-        </radialGradient>
-        <linearGradient id="coffee-handle" x1="0" x2="0.3" y1="0" y2="1">
-          <stop offset="0%" stopColor="#f8f5ee" />
-          <stop offset="100%" stopColor="#cfc5b2" />
-        </linearGradient>
-        <linearGradient id="coffee-lip" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0%" stopColor="#fff" stopOpacity="0.9" />
-          <stop offset="55%" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
-        <radialGradient id="coffee-wall" cx="50%" cy="50%" r="50%">
-          <stop offset="85%" stopColor="#d9d1c1" />
-          <stop offset="100%" stopColor="#f4f0e7" />
-        </radialGradient>
-        <radialGradient id="coffee-liquid" cx="45%" cy="45%" r="55%">
-          <stop offset="0%" stopColor="#3b2416" />
-          <stop offset="70%" stopColor="#2a180d" />
-          <stop offset="92%" stopColor="#5a3820" />
-          <stop offset="100%" stopColor="#7a5232" />
-        </radialGradient>
-      </defs>
-
-      {/* Handle */}
-      <path
-        d="M140 66 h22 a14 14 0 0 1 14 14 a14 14 0 0 1 -14 14 h-22 z"
-        fill="url(#coffee-handle)"
-      />
-      <rect
-        x="146"
-        y="74"
-        width="16"
-        height="12"
-        rx="6"
-        fill="#2b2620"
-        opacity="0.15"
-      />
-
-      {/* Body, inner wall and coffee */}
-      <circle cx="90" cy="80" r="62" fill="url(#coffee-ceramic)" />
-      {/* Glossy lip catching the light */}
-      <circle
-        cx="90"
-        cy="80"
-        r="57"
-        fill="none"
-        stroke="url(#coffee-lip)"
-        strokeWidth="2"
-      />
-      <circle cx="90" cy="80" r="54" fill="url(#coffee-wall)" />
-      <circle cx="90" cy="80" r="48" fill="url(#coffee-liquid)" />
-
-      {/* Reflections on the coffee surface */}
-      <ellipse
-        cx="72"
-        cy="62"
-        rx="16"
-        ry="7"
-        fill="#fff"
-        opacity="0.12"
-        transform="rotate(-35 72 62)"
-      />
-      <ellipse
-        cx="66"
-        cy="57"
-        rx="5"
-        ry="2"
-        fill="#fff"
-        opacity="0.35"
-        transform="rotate(-35 66 57)"
-      />
-    </svg>
+    <img className={styles.mug} src={mug} alt="" width={1100} height={1100} />
 
     <svg className={styles.steam} viewBox="0 0 200 160">
       <defs>

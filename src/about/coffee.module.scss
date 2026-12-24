@@ -3,20 +3,23 @@
   position: relative;
 }
 
-.mug,
+// The render is larger than the mug to leave room for its shadow, so it
+// spills out of this box, which the steam is lined up with.
+.mug {
+  height: auto;
+  left: -20%;
+  pointer-events: none;
+  position: absolute;
+  top: -31.25%;
+  width: 130%;
+}
+
 .steam {
   height: 100%;
   inset: 0;
   overflow: visible;
   position: absolute;
   width: 100%;
-}
-
-.mug {
-  // Light from the top left, so the shadow falls down and to the right.
-  // A tight contact shadow plus a softer cast shadow.
-  filter: drop-shadow(1px 2px 1.5px rgba(40, 30, 20, 0.3))
-    drop-shadow(6px 10px 8px rgba(40, 30, 20, 0.22));
 }
 
 // Seen from above, steam rises towards the viewer: each wisp swells,
