@@ -64,30 +64,28 @@ const COMMANDS = [
       </>
     ),
   },
+  {
+    text: 'ls ~/ewan',
+    response: (
+      <span className={styles.files}>
+        <span>about.txt</span>
+        <a href="#contact">contact/</a>
+        <a href="#projects">projects/</a>
+      </span>
+    ),
+  },
 ];
-
-// Typed after the commands and left waiting for Enter, which opens the
-// projects page.
-const OPEN_PROJECTS = 'projects --all --with-screenshots';
-// Every command has been answered and OPEN_PROJECTS has been typed.
-const DONE = COMMANDS.length + 1;
-
-// Elements that handle Enter themselves, so it shouldn't open projects.
-const INTERACTIVE = 'a, button, input, select, textarea, [contenteditable]';
 
 type TerminalProps = {
   // Show every line at once, rather than typing them out.
   complete: boolean;
-  // Whether the terminal is the app on screen, so Enter can open projects.
-  active: boolean;
 };
 
-const Terminal = ({ complete, active }: TerminalProps) => {
+const Terminal = ({ complete }: TerminalProps) => {
   const ref = useRef<HTMLDivElement>(null);
   // The line being typed; every earlier command has been answered.
-  const [step, setStep] = useState(complete ? DONE : 0);
+  const [step, setStep] = useState(complete ? COMMANDS.length : 0);
   const advance = () => setStep((s) => s + 1);
-  const done = step >= DONE;
   // Typing starts once the terminal is in view, not when the page loads.
   const [started, setStarted] = useState(complete);
 
@@ -109,29 +107,6 @@ const Terminal = ({ complete, active }: TerminalProps) => {
     return () => observer.disconnect();
   }, [started]);
 
-  // Once it's waiting, Enter opens projects while the tablet is on screen.
-  useEffect(() => {
-    if (!done || !active) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Enter' || event.repeat) return;
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
-        return;
-      }
-      if (
-        event.target instanceof Element &&
-        event.target.closest(INTERACTIVE)
-      ) {
-        return;
-      }
-      const rect = ref.current?.getBoundingClientRect();
-      if (!rect || rect.bottom <= 0 || rect.top >= window.innerHeight) return;
-      event.preventDefault();
-      window.location.hash = 'projects';
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [done, active]);
-
   return (
     <div
       ref={ref}
@@ -139,15 +114,6 @@ const Terminal = ({ complete, active }: TerminalProps) => {
       aria-live="polite"
       aria-label="Terminal Portfolio"
     >
-      {/* Until then, an empty prompt waits with its cursor blinking. */}
-      {!started && (
-        <TerminalText
-          text=""
-          animate={false}
-          onAnimationComplete={advance}
-          hang
-        />
-      )}
       {started &&
         COMMANDS.slice(0, step + 1).map((cmd, ix) => (
           <div key={cmd.text}>
@@ -159,28 +125,16 @@ const Terminal = ({ complete, active }: TerminalProps) => {
             {ix < step && cmd.response}
           </div>
         ))}
-      {step >= COMMANDS.length && (
+      {/* An empty prompt waits with its cursor blinking, before the first
+          command and after the last. */}
+      {(!started || step >= COMMANDS.length) && (
         <div>
           <TerminalText
-            text={OPEN_PROJECTS}
-            animate={!done}
+            text=""
+            animate={false}
             onAnimationComplete={advance}
             hang
           />
-          {done && (
-            <>
-              <a
-                href="#projects"
-                className={styles.enter}
-                aria-label="Enter: open projects"
-              >
-                Enter <span aria-hidden="true">{'\u21A9\uFE0E'}</span>
-              </a>
-              <span className={styles.or}>
-                or <a href="#contact">contact me</a>
-              </span>
-            </>
-          )}
         </div>
       )}
     </div>
