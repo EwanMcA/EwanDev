@@ -31,11 +31,7 @@ const About = () => {
               className={cx(styles.app, !appOpen && styles.current)}
               inert={appOpen}
             >
-              <Terminal
-                key={String(seenApp)}
-                complete={seenApp}
-                active={!appOpen}
-              />
+              <Terminal key={String(seenApp)} complete={seenApp} />
             </div>
             <ProjectsApp open={projectsOpen} />
             <ContactApp open={contactOpen} />

@@ -39,40 +39,9 @@ p.response + p.response {
   @include theme.screen-link;
 }
 
-.or {
-  color: theme.$screen-muted;
-  margin-left: 0.8em;
-}
-
-// A key to press, glowing to draw the eye, which opens the projects page.
-@keyframes glow {
-  to {
-    border-color: theme.$screen-accent;
-    box-shadow: 0 0 8px rgba(111, 195, 223, 0.35);
-  }
-}
-
-.terminal .enter {
-  animation: glow 1.6s ease-in-out infinite alternate;
-  border: 1px solid theme.$screen-muted;
-  border-bottom-width: 3px;
-  border-radius: 6px;
-  color: theme.$screen-text;
-  display: inline-block;
-  margin-top: 1rem;
-  padding: 0.3em 0.8em;
-  text-decoration: none;
-
-  &:hover,
-  &:focus-visible {
-    background: theme.$screen-accent;
-    border-color: theme.$screen-accent;
-    color: theme.$screen-bg;
-    outline: none;
-    text-shadow: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
+// Spaced out in a row, as ls lists them.
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2ch;
 }
