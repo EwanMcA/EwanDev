@@ -1,3 +1,4 @@
+@use './responsive';
 @import url(https://fonts.googleapis.com/css2?family=Raleway);
 @import url(https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap);
 
@@ -16,22 +17,13 @@ body {
     display: none;
   }
 
-  // The paper, fixed behind the whole page so it never moves as the page
-  // scrolls over it. It's a layer rather than a fixed background, which
-  // iOS ignores and other browsers repaint on every scroll. It's as tall
-  // as the large viewport, so it still fills the screen once a mobile
-  // browser's bars retract.
-  &::before {
-    background: url('./overlay.webp');
-    background-blend-mode: multiply;
-    background-color: #fffcf1;
-    content: '';
-    height: 100vh;
-    height: 100lvh;
-    left: 0;
-    position: fixed;
-    right: 0;
-    top: 0;
-    z-index: -1;
+  // The wooden desk everything lies on, so it scrolls along with it. It's
+  // a repeating tile rendered from blender/desk.blend, and is scaled down
+  // on narrow screens, as the mug and stylus are.
+  background: #d3ae80 url('./desk_small.webp') 0 0 / 800px;
+
+  @include responsive.lg {
+    background-image: url('./desk.webp');
+    background-size: 1600px;
   }
 }

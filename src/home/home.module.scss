@@ -12,10 +12,29 @@
     flex-direction: row;
   }
 
-  // Makes the illustration look drawn on the page rather than pasted on:
+  // A sheet of paper lying slightly askew on the desk, lit from the top
+  // left like everything else on it.
+  .paper {
+    background: #fffcf1 url('./paper.webp');
+    background-blend-mode: multiply;
+    border-radius: 1px;
+    box-shadow:
+      1px 1px 1px rgba(40, 25, 10, 0.35),
+      2px 4px 6px rgba(40, 25, 10, 0.3),
+      0 0 16px rgba(40, 25, 10, 0.15);
+    // Keeps the sheet's corner off the top of a phone's screen.
+    margin-top: 2rem;
+    padding: 3vh 3.5vh 5vh;
+    transform: rotate(-2.5deg);
+
+    @include responsive.md {
+      margin-top: 0;
+    }
+  }
+
+  // Makes the illustration look drawn on the paper rather than pasted on:
   // multiply lets the paper texture show through the image's light tones,
   // and the uneven feathered mask dissolves the rectangular edges.
-  // Kept on a wrapper so it doesn't clash with the scroll mask on .profile.
   .inkOnPaper {
     display: flex;
     mix-blend-mode: multiply;
@@ -36,33 +55,11 @@
     filter: brightness(1.06) contrast(1.1);
     height: 35vh;
     width: auto;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 33.33%,
-      black 66.66%,
-      black 100%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 33.33%,
-      black 66.66%,
-      black 100%
-    );
-    -webkit-mask-size: 100% 300%;
-    mask-size: 100% 300%;
-    -webkit-mask-position: 0% 100%;
-    mask-position: 0% 100%;
 
     @include responsive.md {
       height: 50vh;
     }
   }
-}
-
-.images {
-  align-items: flex-end;
-  display: flex;
-  flex-direction: column;
 }
 
 .menu {
@@ -78,7 +75,7 @@
   }
 
   a {
-    @include theme.paper-link;
+    @include theme.desk-link;
   }
 
   ul {
