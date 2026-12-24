@@ -1,61 +1,8 @@
 @use '../responsive';
 @use '../theme';
 
-$text: theme.$screen-text;
 $muted: theme.$screen-muted;
-$accent: theme.$screen-accent;
 $line: theme.$screen-line;
-
-.app {
-  color: $text;
-  display: grid;
-  font-family: theme.$mono;
-  font-size: 0.8rem;
-  grid-template-rows: auto minmax(0, 1fr);
-  inset: 0;
-  opacity: 0;
-  position: absolute;
-  transform: scale(0.96);
-  transition:
-    opacity 0.35s ease,
-    transform 0.35s ease,
-    visibility 0.35s;
-  visibility: hidden;
-
-  @include responsive.lg {
-    font-size: 0.9rem;
-  }
-
-  &.open {
-    opacity: 1;
-    transform: none;
-    visibility: visible;
-  }
-}
-
-.bar {
-  border-bottom: 1px solid $line;
-  color: $muted;
-  display: flex;
-  justify-content: space-between;
-  padding: 0.75rem 1.25rem;
-
-  @include responsive.lg {
-    padding: 0.9rem 2rem;
-  }
-}
-
-// Back to the terminal.
-.back {
-  color: $text;
-  text-decoration: none;
-
-  &:hover,
-  &:focus-visible {
-    color: $accent;
-    outline: none;
-  }
-}
 
 // Every project as a card, scrolling within the screen when they don't fit.
 .grid {

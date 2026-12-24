@@ -7,6 +7,8 @@
   flex-direction: column;
   justify-content: center;
   min-height: 100vh;
+  // The outer notes' shadows can reach past a phone's screen.
+  overflow-x: clip;
 
   @include responsive.md {
     flex-direction: row;
@@ -62,28 +64,109 @@
   }
 }
 
+// Sticky notes, in a row below the portrait on narrow screens and a
+// loose column beside it on wide ones.
 .menu {
-  display: flex;
-  font-size: 2.5rem;
-  justify-content: center;
-  margin: 0 1rem;
-  min-height: 50vh;
-  text-align: center;
+  --note: min(27vw, 150px);
+
+  margin: 2.5rem 0;
 
   @include responsive.md {
+    --note: clamp(120px, 21vh, 180px);
+
     margin: 0 100px;
   }
 
-  a {
-    @include theme.desk-link;
-  }
-
   ul {
+    display: flex;
+    gap: 3vw;
+    list-style: none;
+    margin: 0;
     padding: 0;
+
+    @include responsive.md {
+      flex-direction: column;
+      gap: 3vh;
+    }
   }
 
   li {
-    list-style: none;
-    margin: 4rem 0;
+    transform: translateX(var(--nudge, 0)) rotate(var(--turn));
+  }
+
+  // Each note's column in the sprite, and how it was stuck down.
+  li:nth-child(1) {
+    --column: 0%;
+    --turn: -4deg;
+  }
+
+  li:nth-child(2) {
+    --column: 50%;
+    --turn: 3deg;
+
+    @include responsive.md {
+      --nudge: 22%;
+    }
+  }
+
+  li:nth-child(3) {
+    --column: 100%;
+    --turn: -2deg;
+
+    @include responsive.md {
+      --nudge: 4%;
+    }
+  }
+
+  a {
+    align-items: center;
+    color: theme.$ink;
+    display: flex;
+    font-family: theme.$sketch;
+    font-size: calc(var(--note) * 0.225);
+    height: var(--note);
+    isolation: isolate;
+    justify-content: center;
+    position: relative;
+    text-decoration: none;
+    width: var(--note);
+
+    // The blank note, lying flat in ::before and peeling up in ::after,
+    // which fades in on hover. They're rendered from blender/desk.blend as
+    // a sprite: a column per note, with room round each for its shadow.
+    &::before,
+    &::after {
+      background: url('./notes.webp') var(--column) 0 / 300% 200%;
+      content: '';
+      inset: calc(var(--note) * -0.2237);
+      pointer-events: none;
+      position: absolute;
+      transition: opacity 0.2s ease;
+      z-index: -1;
+    }
+
+    &::after {
+      background-position-y: 100%;
+      opacity: 0;
+    }
+
+    &:hover,
+    &:focus-visible {
+      outline: none;
+
+      &::before {
+        opacity: 0;
+      }
+
+      &::after {
+        opacity: 1;
+      }
+    }
+
+    &:focus-visible {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
   }
 }

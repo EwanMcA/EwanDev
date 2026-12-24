@@ -49,7 +49,8 @@ const COMMANDS = [
     response: (
       <>
         <p className={styles.response}>
-          Senior software engineer with a decade of experience in full stack development.
+          Senior software engineer with a decade of experience in full stack
+          development.
         </p>
         <p className={styles.response}>
           I moved to London in 2019 from Brisbane Australia, where I studied
@@ -167,13 +168,18 @@ const Terminal = ({ complete, active }: TerminalProps) => {
             hang
           />
           {done && (
-            <a
-              href="#projects"
-              className={styles.enter}
-              aria-label="Enter: open projects"
-            >
-              Enter <span aria-hidden="true">{'\u21A9\uFE0E'}</span>
-            </a>
+            <>
+              <a
+                href="#projects"
+                className={styles.enter}
+                aria-label="Enter: open projects"
+              >
+                Enter <span aria-hidden="true">{'\u21A9\uFE0E'}</span>
+              </a>
+              <span className={styles.or}>
+                or <a href="#contact">contact me</a>
+              </span>
+            </>
           )}
         </div>
       )}

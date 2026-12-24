@@ -9,19 +9,8 @@ $screen-accent: #6fc3df;
 $screen-line: #1f2924;
 $mono: 'JetBrains Mono', Menlo, Consolas, monospace;
 
-// A link on the desk, underlined as it's hovered or focused.
-@mixin desk-link {
-  border-bottom: 2px solid transparent;
-  color: $ink;
-  text-decoration: none;
-  transition: border-color 0.5s ease-in;
-
-  &:hover,
-  &:focus-visible {
-    border-color: $ink;
-    outline: none;
-  }
-}
+// Lettering sketched on paper, like the portrait.
+$sketch: 'Cabin Sketch', Raleway, sans-serif;
 
 // A link on the screen, highlighted as it's hovered or focused.
 @mixin screen-link {

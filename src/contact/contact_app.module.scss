@@ -1,0 +1,70 @@
+@use '../responsive';
+@use '../theme';
+
+.links {
+  --icon: clamp(64px, 18vw, 84px);
+
+  align-items: center;
+  display: flex;
+  gap: clamp(1rem, 6vw, 2rem);
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  overflow: auto;
+  padding: 1.25rem;
+
+  @include responsive.lg {
+    --icon: 112px;
+
+    gap: 4.5rem;
+  }
+
+  a {
+    align-items: center;
+    color: theme.$screen-text;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9em;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: theme.$screen-accent;
+      outline: none;
+
+      .icon {
+        box-shadow:
+          inset 0 0 0 1px theme.$screen-accent,
+          0 0 18px rgba(111, 195, 223, 0.35);
+        transform: translateY(-4px);
+      }
+    }
+  }
+}
+
+.icon {
+  align-items: center;
+  // Lit from above, over the service's own colour.
+  background-image: linear-gradient(
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0)
+  );
+  border-radius: 23%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  display: flex;
+  height: var(--icon);
+  justify-content: center;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+  width: var(--icon);
+
+  svg {
+    fill: #fff;
+    width: 56%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
