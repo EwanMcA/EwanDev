@@ -37,7 +37,7 @@ const About = () => {
           </section>
         </div>
         <div className={styles.stylus}>
-          <Stylus className={styles.stylus_svg} />
+          <Stylus className={styles.stylus_image} />
         </div>
         <Coffee className={styles.coffee} />
       </div>

@@ -3,6 +3,9 @@
 
 // The links row follows straight after, so the page ends below the desk.
 .about {
+  // Cuts off the clear margin around the mug's render, which would
+  // otherwise let the page scroll sideways.
+  overflow-x: clip;
   padding: 1rem;
 }
 
@@ -40,13 +43,20 @@
 }
 
 .tablet {
-  background: linear-gradient(135deg, #2c2e2d 0%, #1a1b1b 60%, #121313 100%);
+  // A black glass front inside a metal rim, which shows through the clear
+  // border and is brightest at the top left, facing the light.
+  background:
+    linear-gradient(135deg, #232524 0%, #171818 60%, #111212 100%) padding-box,
+    linear-gradient(150deg, #d3d2cc 0%, #85868a 30%, #4a4b4d 65%, #2c2d2e 100%)
+      border-box;
+  border: 1.5px solid transparent;
   border-radius: 24px;
+  // A tight shadow, as the tablet is thin, and a faint one all round where
+  // it blocks the room's light. Matched to a slab lit in blender/desk.blend.
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 1px 1px 2px rgba(255, 255, 255, 0.1),
-    2px 4px 6px rgba(40, 30, 20, 0.3),
-    8px 16px 30px rgba(40, 30, 20, 0.3);
+    inset 0 0 2px 1px rgba(0, 0, 0, 0.7),
+    2px 3px 3px rgba(40, 30, 20, 0.55),
+    0 0 14px rgba(40, 30, 20, 0.22);
   box-sizing: border-box;
   grid-area: tablet;
   height: 60vh;
@@ -56,6 +66,11 @@
 
   @include responsive.lg {
     border-radius: 32px;
+    border-width: 2px;
+    box-shadow:
+      inset 0 0 2px 1px rgba(0, 0, 0, 0.7),
+      3px 6px 4px rgba(40, 30, 20, 0.55),
+      0 0 22px rgba(40, 30, 20, 0.22);
     height: 78vh;
     padding: 1.6rem;
   }
@@ -101,20 +116,21 @@
     margin-left: 1.5rem;
     width: calc(var(--length) * 0.57);
 
-    .stylus_svg {
-      transform: translate(-50%, -50%) rotate(35deg);
+    .stylus_image {
+      width: calc(var(--length) * 0.75);
     }
   }
 }
 
-// Drawn upright, so it's turned to lie across the desk.
-.stylus_svg {
-  filter: drop-shadow(4px 7px 4px rgba(40, 30, 20, 0.35));
-  height: var(--length);
+// The render is larger than the stylus to leave room for its shadow.
+.stylus_image {
+  height: auto;
   left: 50%;
+  pointer-events: none;
   position: absolute;
   top: 50%;
-  transform: translate(-50%, -50%) rotate(-84deg);
+  transform: translate(-50%, -50%);
+  width: calc(var(--length) * 1.125);
 }
 
 .coffee {
@@ -143,19 +159,42 @@
   overflow: hidden;
   position: relative;
 
-  // A soft diagonal glare across the glass, drawn over the text.
+  // The window reflected in the glass, as it is in the coffee. It's drawn
+  // over the text, so it's kept faint and away from where lines start.
   &::after {
+    aspect-ratio: 1 / 2;
     background: linear-gradient(
-      125deg,
-      rgba(255, 255, 255, 0.06) 0%,
-      rgba(255, 255, 255, 0.015) 35%,
-      transparent 36%
+      rgba(235, 240, 245, 0.04),
+      rgba(235, 240, 245, 0.008)
     );
-    border-radius: inherit;
     content: '';
-    inset: 0;
+    height: 85%;
+    // Six panes with soft edges. The blur is in the mask's gradients, as
+    // a blur filter would be applied before the mask cuts them out.
+    mask:
+      linear-gradient(
+        90deg,
+        transparent,
+        #000 7% 45%,
+        transparent 49% 51%,
+        #000 55% 93%,
+        transparent
+      ),
+      linear-gradient(
+        transparent,
+        #000 4% 31%,
+        transparent 33% 34%,
+        #000 36% 64%,
+        transparent 66% 67%,
+        #000 69% 96%,
+        transparent
+      );
+    mask-composite: intersect;
     pointer-events: none;
     position: absolute;
+    right: 8%;
+    top: -22%;
+    transform: rotate(-28deg);
   }
 }
 
