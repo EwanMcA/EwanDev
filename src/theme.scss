@@ -1,4 +1,4 @@
-// Ink on the paper page.
+// Text on the desk.
 $ink: #333;
 
 // The tablet's screen.
@@ -9,8 +9,8 @@ $screen-accent: #6fc3df;
 $screen-line: #1f2924;
 $mono: 'JetBrains Mono', Menlo, Consolas, monospace;
 
-// A link on the paper, underlined as it's hovered or focused.
-@mixin paper-link {
+// A link on the desk, underlined as it's hovered or focused.
+@mixin desk-link {
   border-bottom: 2px solid transparent;
   color: $ink;
   text-decoration: none;
