@@ -61,11 +61,15 @@ $line: theme.$screen-line;
     margin: 0 0 0.8em;
   }
 
-  // Lines the links up along the bottom of each row of cards.
   a {
     @include theme.screen-link;
-
-    align-self: flex-start;
-    margin-top: auto;
   }
+}
+
+// Lines the links up along the bottom of each row of cards.
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: auto;
 }

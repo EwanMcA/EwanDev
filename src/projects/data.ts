@@ -1,15 +1,19 @@
 import battlesheet from './battlesheet.png';
-import fluid from './fluid.jpg';
+import fluid from './fluid.webp';
 import placeholder from './placeholder.jpeg';
 import routiner from './routiner.jpg';
 import systemic from './systemic.webp';
+
+export type ProjectLink = {
+  href: string;
+  text: string;
+};
 
 export type Project = {
   image: string;
   title: string;
   description?: string;
-  link: string;
-  linkText: string;
+  links: ProjectLink[];
 };
 
 export const PROJECTS: Project[] = [
@@ -17,34 +21,34 @@ export const PROJECTS: Project[] = [
     image: systemic,
     title: 'Systemic',
     description: 'A village automation and resource acquisition game.',
-    link: 'https://systemic-app-8sinn.ondigitalocean.app',
-    linkText: 'Play',
+    links: [
+      { href: 'https://systemic-app-8sinn.ondigitalocean.app', text: 'Play' },
+    ],
   },
   {
     image: routiner,
     title: 'RoutineR',
     description: 'Android app for keeping track of routines.',
-    link: 'https://github.com/EwanMcA/RoutineR',
-    linkText: 'GitHub',
+    links: [{ href: 'https://github.com/EwanMcA/RoutineR', text: 'GitHub' }],
   },
   {
     image: battlesheet,
     title: 'Battlesheet',
     description: 'Web app to support tabletop gaming.',
-    link: 'https://github.com/EwanMcA/BattleSheet',
-    linkText: 'GitHub',
+    links: [{ href: 'https://github.com/EwanMcA/BattleSheet', text: 'GitHub' }],
   },
   {
     image: placeholder,
     title: 'PolitiFlow',
-    link: 'https://github.com/EwanMcA/Politiflow',
-    linkText: 'GitHub',
+    links: [{ href: 'https://github.com/EwanMcA/Politiflow', text: 'GitHub' }],
   },
   {
     image: fluid,
     title: 'Fluid Simulation',
     description: 'Canvas-based fluid simulation.',
-    link: 'https://github.com/EwanMcA/fluid',
-    linkText: 'GitHub',
+    links: [
+      { href: 'https://ewanmca.github.io/fluid/', text: 'Demo' },
+      { href: 'https://github.com/EwanMcA/fluid', text: 'GitHub' },
+    ],
   },
 ];
