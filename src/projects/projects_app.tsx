@@ -23,7 +23,13 @@ const ProjectsApp = ({ open }: ProjectsAppProps) => (
           <div className={styles.details}>
             <h2>{project.title}</h2>
             {project.description && <p>{project.description}</p>}
-            <a href={project.link}>{project.linkText} ↗</a>
+            <div className={styles.links}>
+              {project.links.map((link) => (
+                <a key={link.href} href={link.href}>
+                  {link.text} ↗
+                </a>
+              ))}
+            </div>
           </div>
         </li>
       ))}
